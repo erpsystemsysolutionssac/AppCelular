@@ -20,8 +20,6 @@ import { ImageCroppedEvent, ImageCropperComponent, LoadedImage } from 'ngx-image
 import { ListaPreciosService } from 'src/app/service/mantenimiento/lista-precios.service';
 import { SituacionService } from 'src/app/service/mantenimiento/situacion.service';
 
-
-
 const apiKey = 'AIzaSyCrZ_hKSgj5NwR6b2LnxdR6SfBwqM0geT4';
 
 const loader = new Loader({
@@ -37,21 +35,18 @@ const loader = new Loader({
 })
 export class ClienteComponent implements OnInit {
 
-  @ViewChild('cropperModal') cropperModal: IonModal;
-  @ViewChild('cropper') cropper: ImageCropperComponent;
+  @ViewChild('cropperModal') cropperModal!: IonModal;
+  @ViewChild('cropper') cropper!: ImageCropperComponent;
   public imgCropear: any;
   public croppedImage: any = '';
   public cropperLoading: boolean = true
 
-
-
-  @ViewChild('map') map: ElementRef<HTMLElement>;
-  public lat: number;
-  public lng: number;
+  @ViewChild('map') map!: ElementRef<HTMLElement>;
+  public lat!: number;
+  public lng!: number;
   private verificarLatLng: boolean = false
   private markador: google.maps.Marker
   private mapaActivo: google.maps.Map
-
 
   config: SwiperOptions = {
     slidesPerView: 1,
@@ -65,7 +60,7 @@ export class ClienteComponent implements OnInit {
   };
   imagenesArr = []
   imagenCambiar: any
-  imagenNombre: string
+  imagenNombre!: string
 
   public arrTipDocumento = []
   public arrPais: Ubigeo[] = []
@@ -76,9 +71,10 @@ export class ClienteComponent implements OnInit {
   public arrZona01: any[] = []
   public arrListaPrecios: any[] = []
   public arrSituacion01: any[] = []
+  public arrAgencias: any[] = []
 
-  public ccod_cliente: string
-  public clienteForm: FormGroup
+  public ccod_cliente!: string
+  public clienteForm!: FormGroup
   public digitosNroDocu: number = 20
   public btnDisabled = false
   public agregarValido = true
@@ -86,12 +82,15 @@ export class ClienteComponent implements OnInit {
   public estadoRuc = false
   public agregandoCliente = false
 
-  public clienteEditar: Cliente[]
+  public clienteEditar!: Cliente[]
   public codCiudad: string = '';
   public codDistrito: string = '';
   public editarEstado: boolean = false
 
   public ventanaActiv: string = 'Datos'
+  public title: string = 'Nuevo Cliente';
+
+  public modalOpenAgencia: boolean = false;
 
   constructor(
     private route: ActivatedRoute, private router: Router,
@@ -108,7 +107,7 @@ export class ClienteComponent implements OnInit {
   ngOnInit() {
     console.log('ClienteComponent')
     this.clienteForm = this.fb.group({
-      tipoDocumento: ['', [Validators.required]],
+      tipoDocumento: ['01', [Validators.required]],
       nroDocumento: ['', [Validators.required]],
       tipoCliente: ['12', [Validators.required]],
       nombres: ['', [Validators.required]],
@@ -123,37 +122,67 @@ export class ClienteComponent implements OnInit {
       telefono: [''],
       email: [''],
       listaPrecio: ['', [Validators.required]],
-      zona01: ['', []],
-      situacion01: ['', []]
+      zona01: [''],
+      situacion01: [''],
+      agencia: ['00'],
     });
 
     this.route.params.subscribe(async (param) => {
- 
+
       this.clienteEditar = []
       this.imagenesArr = []
 
-      this.ccod_cliente = param.ccod_cliente
+      this.ccod_cliente = param.ccod_cliente;
+
+      this.listarTipoDocumento()
+      this.listaPais()
+      this.listarZona01();
+      this.listarSituacion();
+      this.listaAgencia();
+
       if (this.ccod_cliente == 'nuevo') {
-        this.btnDisabled = false
+        this.btnDisabled = false;
+
+        this.clienteForm.patchValue({
+          tipoDocumento: '01',
+          nroDocumento: '',
+          // nombres: this.clienteEditar[0].erp_nombres == null || this.clienteEditar[0].erp_nombres.length == 0 ? this.clienteEditar[0].cnom_cliente : this.clienteEditar[0].erp_nombres,
+
+          // apellidoP: this.clienteEditar[0].erp_apepat == null || this.clienteEditar[0].erp_apepat.length == 0 ? ' ' : this.clienteEditar[0].erp_apepat,
+
+          // apellidoM: this.clienteEditar[0].erp_apemat == null || this.clienteEditar[0].erp_apemat.length == 0 ? ' ' : this.clienteEditar[0].erp_apemat,
+
+          // nombreComercial: this.clienteEditar[0].tip_doc == '05' ? this.clienteEditar[0].cnom_cliente : '',
+          // direccion: this.clienteEditar[0].cdireccion,
+          // telefono: this.clienteEditar[0].ctelefonos,
+          // email: this.clienteEditar[0].ce_mail,
+          pais: '001',
+          zona01: '00',
+          situacion01: '00',
+          agencia: '00',
+        })
+
         for (let index = 1; index <= 4; index++) {
           this.imagenesArr.push({ nro: index, src: '', change: false, blob: null, name: '', borrar: false, namePrev: '' })
         }
 
       } else {
+        this.title = 'Editar Cliente'
         let idLoading = await this.toolsService.mostrarCargando('Cargando')
 
-        await this.clienteService.obtenerCliente(this.ccod_cliente).then(async (resp) => {
+        await this.clienteService.obtenerCliente(this.ccod_cliente).then(async (resp: any) => {
           console.log(resp);
-          this.clienteEditar.push(...resp)
+          this.clienteEditar = resp;
 
           if (this.clienteEditar[0].lng != null || this.clienteEditar[0].lat != null) {
-            this.lat = this.clienteEditar[0].lat
-            this.lng = this.clienteEditar[0].lng
+            this.lat = this.clienteEditar[0].lat || 0
+            this.lng = this.clienteEditar[0].lng || 0
             this.verificarLatLng = true
           } else {
             this.verificarLatLng = false
             await this.posicionActual()
           }
+
           let ind = 1
           for (let [key, value] of Object.entries(this.clienteEditar[0])) {
             if (key.includes('imagen')) {
@@ -163,9 +192,12 @@ export class ClienteComponent implements OnInit {
               ind++
             }
           }
+
           this.editarEstado = true
           this.btnDisabled = true
           this.clienteForm.patchValue({
+            tipoDocumento: this.clienteEditar[0].tip_doc,
+            nroDocumento: this.clienteEditar[0].ndoc_id,
             nombres: this.clienteEditar[0].erp_nombres == null || this.clienteEditar[0].erp_nombres.length == 0 ? this.clienteEditar[0].cnom_cliente : this.clienteEditar[0].erp_nombres,
 
             apellidoP: this.clienteEditar[0].erp_apepat == null || this.clienteEditar[0].erp_apepat.length == 0 ? ' ' : this.clienteEditar[0].erp_apepat,
@@ -175,31 +207,45 @@ export class ClienteComponent implements OnInit {
             nombreComercial: this.clienteEditar[0].tip_doc == '05' ? this.clienteEditar[0].cnom_cliente : '',
             direccion: this.clienteEditar[0].cdireccion,
             telefono: this.clienteEditar[0].ctelefonos,
-            email: this.clienteEditar[0].ce_mail
+            email: this.clienteEditar[0].ce_mail,
+            pais: this.clienteEditar[0].ccod_pais,
+            zona01: this.clienteEditar[0].ccod_zona,
+            situacion01: this.clienteEditar[0].situacion,
+            agencia: this.clienteEditar[0].ccod_agencia_trasporte,
           })
           this.clienteForm.controls.nroDocumento.disable()
           this.clienteForm.controls.tipoDocumento.disable()
         })
+
+        if (this.clienteEditar[0].tip_doc == '05') {
+          this.estadoRuc = true
+          this.clienteForm.controls.nombreComercial.enable()
+          this.clienteForm.controls.nombres.disable()
+          this.clienteForm.controls.apellidoP.disable()
+          this.clienteForm.controls.apellidoM.disable()
+        } else {
+          this.estadoRuc = false
+          this.clienteForm.controls.nombres.enable()
+          this.clienteForm.controls.apellidoP.enable()
+          this.clienteForm.controls.apellidoM.enable()
+          this.clienteForm.controls.nombreComercial.disable()
+        }
+
         await this.toolsService.ocultarCargando(idLoading)
 
       }
-      this.listarTipoDocumento(this.clienteEditar)
-      this.listaPais(this.clienteEditar)
 
       this.listarGrupoClientes(this.clienteEditar)
-      this.listarZona01(this.clienteEditar);
-      this.listarSituacion(this.clienteEditar);
       this.listarPrecios(this.clienteEditar);
-
       await this.listaDepartamento(this.clienteEditar)
       await this.listaCiudad(this.clienteEditar)
       await this.listaDistrito(this.clienteEditar)
+
+      console.log(this.clienteEditar);
     })
 
     this.posicionActual()
-
   }
-
 
   //#region  Gets
   get cliente() {
@@ -220,8 +266,8 @@ export class ClienteComponent implements OnInit {
 
   //#endregion
 
-  cambiarVentana(algo: any) {
-    this.ventanaActiv = algo.detail.value
+  cambiarVentana(algo: string) {
+    this.ventanaActiv = algo; //.detail.value
     if (this.ventanaActiv == 'Ubicacion') {
       setTimeout(() => {
         this.mapaUbicacion()
@@ -269,7 +315,7 @@ export class ClienteComponent implements OnInit {
 
         })
     }
-    this.mapaActivo.addListener('click', (e) => {
+    this.mapaActivo.addListener('click', (e: any) => {
       this.markador.setMap(null)
       this.lat = e.latLng.lat()
       this.lng = e.latLng.lng()
@@ -282,7 +328,7 @@ export class ClienteComponent implements OnInit {
       this.mapaActivo.panTo(e.latLng);
     })
 
-    this.markador.addListener('dragend', (e) => {
+    this.markador.addListener('dragend', (e: any) => {
       this.lat = e.latLng.lat()
       this.lng = e.latLng.lng()
       let datos: google.maps.LatLng = e.latLng
@@ -293,12 +339,12 @@ export class ClienteComponent implements OnInit {
 
   //#region imagenes
   onSwiper(swiper: Swiper) {
-    this.imagenCambiar = this.imagenesArr.find((img) => {
+    this.imagenCambiar = this.imagenesArr.find((img: any) => {
       return img.nro == swiper.activeIndex + 1
     })
   }
-  onSlideChange([swiper]) {
-    this.imagenCambiar = this.imagenesArr.find((img) => {
+  onSlideChange([swiper]: any) {
+    this.imagenCambiar = this.imagenesArr.find((img: any) => {
       return img.nro == swiper.activeIndex + 1
     })
   }
@@ -322,7 +368,7 @@ export class ClienteComponent implements OnInit {
     if (this.imagenCambiar.src == '') {
       return
     }
-    let borrar: boolean
+    let borrar!: boolean
     await this.toolsService.confirmarAlerta('Se borrara la imagen', 'warning').then((resp) => {
       borrar = resp
     })
@@ -361,44 +407,22 @@ export class ClienteComponent implements OnInit {
 
   //#endregion
 
-  listarTipoDocumento(clienteE: Cliente[]) {
-    this.clienteService.listarTipoDocumento()
-      .then((resp: []) => {
-
-        this.arrTipDocumento.push(...resp)
-        if (clienteE.length == 0) return
-        this.clienteForm.patchValue({
-          tipoDocumento: clienteE[0].tip_doc, nroDocumento: this.clienteEditar[0].ndoc_id,
-        })
-
-      })
+  listarTipoDocumento() {
+    this.clienteService.listarTipoDocumento().then((resp: any) => {
+      this.arrTipDocumento = resp;
+    })
   }
 
-  listarZona01(clienteE: Cliente[]) {
-    this.clienteService.listaZona01()
-      .then((resp: []) => {
-
-        this.arrZona01.push(...resp)
-        if (clienteE.length == 0) {
-          this.clienteForm.patchValue({ zona01: "00" })
-        } else {
-          this.clienteForm.patchValue({ zona01: clienteE[0].ccod_zona })
-        }
-
-      })
+  listarZona01() {
+    this.clienteService.listaZona01().then((resp: any) => {
+      this.arrZona01 = resp;
+    })
   }
 
-  listarSituacion(clienteE: Cliente[]) {
-    this.situacionService.listarSituacion()
-      .then((resp: []) => {
-
-        this.arrSituacion01.push(...resp)
-        if (clienteE.length == 0) {
-          this.clienteForm.patchValue({ situacion01: "00" })
-        } else {
-          this.clienteForm.patchValue({ situacion01: clienteE[0].situacion })
-        }
-      })
+  listarSituacion() {
+    this.situacionService.listarSituacion().then((resp: any) => {
+      this.arrSituacion01 = resp;
+    })
   }
 
   async listarPrecios(clienteE: Cliente[]) {
@@ -411,7 +435,7 @@ export class ClienteComponent implements OnInit {
           this.clienteForm.patchValue({ listaPrecio: "01" })
         } else {
           this.clienteForm.patchValue({ listaPrecio: clienteE[0].lista_precios })
-          
+
         }
         resolve('acabo')
       }, (err) => {
@@ -453,11 +477,9 @@ export class ClienteComponent implements OnInit {
     this.cargando = true
 
     if (tipoDoc == 'DNI' || tipoDoc == 'RUC') {
-
       await Promise.all([
         this.clienteService.verificarDocumento(tipoDocumento.value, nroDocumento.value),
-        this.clienteService.consultarDocumento(nroDocumento.value, tipoDoc)])
-        .then((resp: any[]) => {
+        this.clienteService.consultarDocumento(nroDocumento.value, tipoDoc)]).then((resp: any[]) => {
           console.log(resp);
           this.cargando = false
           this.btnDisabled = false
@@ -481,22 +503,19 @@ export class ClienteComponent implements OnInit {
         }).catch((err) => {
           this.toolsService.mostrarAlerta(err.message, 'error')
         })
-    }
-    else {
-      await this.clienteService.verificarDocumento(tipoDocumento.value, nroDocumento.value)
-        .then((resp: any[]) => {
-          this.cargando = false
-          this.btnDisabled = false
-          if (resp.length) {
-            this.toolsService.mostrarAlerta('El Cliente ya existe', 'error')
-            return
-          }
-          todoCorrecto = true
-        })
+    } else {
+      await this.clienteService.verificarDocumento(tipoDocumento.value, nroDocumento.value).then((resp: any) => {
+        this.cargando = false
+        this.btnDisabled = false
+        if (resp.length) {
+          this.toolsService.mostrarAlerta('El Cliente ya existe', 'error')
+          return
+        }
+        todoCorrecto = true
+      })
     }
 
     if (!todoCorrecto) {
-
       return
     }
 
@@ -508,16 +527,16 @@ export class ClienteComponent implements OnInit {
     this.clienteForm.controls.nroDocumento.disable()
     this.clienteForm.controls.tipoDocumento.disable()
 
-
   }
 
-  limiteDocu(e) {
+  limiteDocu() {
+    const tipoDocumento = this.clienteForm.get('tipoDocumento')?.value;
 
-    if (e.detail.value == '') {
+    if (tipoDocumento == '') {
       return
     }
-    let tipoDoc = this.arrTipDocumento.find((tip) => {
-      return tip.ccod_tdid == e.detail.value
+    let tipoDoc: any = this.arrTipDocumento.find((tip: any) => {
+      return tip.ccod_tdid == tipoDocumento
     })
     this.digitosNroDocu = tipoDoc.digitos
 
@@ -534,8 +553,6 @@ export class ClienteComponent implements OnInit {
       this.clienteForm.controls.nombres.disable()
       this.clienteForm.controls.apellidoP.disable()
       this.clienteForm.controls.apellidoM.disable()
-
-
     }
     else {
       this.clienteForm.patchValue({
@@ -553,7 +570,7 @@ export class ClienteComponent implements OnInit {
 
   }
 
-  maxNroDocumento(e) {
+  maxNroDocumento(e: any) {
     let val = e.detail.value
     val = val.slice(0, this.digitosNroDocu)
     this.clienteForm.patchValue({
@@ -611,7 +628,7 @@ export class ClienteComponent implements OnInit {
     erpDatos.Listas_Precios = this.listaPrecios(erpDatos.Lista_precios_determinado)
     erpDatos.Lista_forma_pago_elegidos = this.Lista_forma_pago_elegidos()
     erpDatos.Lista_detracciones_elegidos = this.Lista_detracciones_elegidos()
-
+    console.log(erpDatos);
     this.agregandoCliente = true
     this.agregarValido = true
 
@@ -661,8 +678,6 @@ export class ClienteComponent implements OnInit {
       return
     }
     let idLoading = await this.toolsService.mostrarCargando('Editando')
-
-
 
     let datosCliente = this.clienteForm.getRawValue()
     datosCliente.departamento = datosCliente.departamento
@@ -720,80 +735,82 @@ export class ClienteComponent implements OnInit {
     this.router.navigate(['../'], { relativeTo: this.route })
   }
 
+  irSiguiente() {
+    if (this.ventanaActiv === 'Datos') {
+      this.ventanaActiv = 'Ubicacion';
+    } else if (this.ventanaActiv === 'Ubicacion') {
+      this.ventanaActiv = 'Foto';
+    }
+  }
+
+  listaAgencia() {
+    this.clienteService.clienteAgencias('0001').then((resp: any) => {
+      this.arrAgencias = resp
+    }).catch((err) => {
+      console.log(err);
+      this.toolsService.mostrarAlerta(err.msg, 'error')
+    })
+  }
+
 
   //#region  Ubigeo
-
-  listaPais(clienteE: Cliente[]) {
-    this.clienteService.listaPais()
-      .then((resp) => {
-        this.arrPais.push(...resp)
-        this.clienteForm.patchValue({
-          pais: '001'
-        })
-        if (clienteE.length == 0) return
-        this.clienteForm.patchValue({
-          pais: clienteE[0].ccod_pais
-        })
-
-      }).catch((err) => {
-        console.log(err);
-        this.toolsService.mostrarAlerta(err.msg, 'error')
-      })
+  listaPais() {
+    this.clienteService.listaPais().then((resp: any) => {
+      this.arrPais = resp
+    }).catch((err) => {
+      console.log(err);
+      this.toolsService.mostrarAlerta(err.msg, 'error')
+    })
   }
 
   async listaDepartamento(clienteE: Cliente[]) {
     let departamentoControl = this.clienteForm.controls.departamento
-    await this.clienteService.listaDepartamento()
-      .then((resp) => {
-        this.arrDepartamento.push(...resp)
+    await this.clienteService.listaDepartamento().then((resp: any) => {
+      this.arrDepartamento = resp;
 
-        if (departamentoControl.touched) {
-          this.clienteForm.patchValue({
-            ciudad: ''
-          })
-        }
-        else {
-          this.clienteForm.patchValue({
-            departamento: '15'
-          })
-        }
+      if (departamentoControl.touched) {
+        this.clienteForm.patchValue({
+          ciudad: ''
+        })
+      } else {
+        this.clienteForm.patchValue({
+          departamento: '15'
+        })
+      }
 
-        if (clienteE.length == 0) return
+      if (clienteE.length == 0) return
 
-        this.codCiudad = clienteE[0].ccod_departamento + clienteE[0].cciudad;
-        this.codDistrito = this.codCiudad + clienteE[0].cdistrito;
+      this.codCiudad = clienteE[0].ccod_departamento + clienteE[0].cciudad;
+      this.codDistrito = this.codCiudad + clienteE[0].cdistrito;
 
-        this.clienteForm.patchValue({ departamento: clienteE[0].ccod_departamento })
+      this.clienteForm.patchValue({ departamento: clienteE[0].ccod_departamento })
 
-      })
-      .catch((err) => {
-        console.log(err);
-        this.toolsService.mostrarAlerta(err.msg, 'error')
-      })
+    }).catch((err) => {
+      console.log(err);
+      this.toolsService.mostrarAlerta(err.msg, 'error')
+    })
   }
 
   async listaCiudad(e: any) {
     let departamento = this.clienteForm.controls.departamento
     let cod: string
     cod = departamento.value
-    await this.clienteService.listaCiudad(cod)
-      .then((resp) => {
-        this.arrCiudad = []
-        this.arrCiudad.push(...resp)
-        if (departamento.touched) {
-          this.clienteForm.patchValue({ ciudad: '', distrito: '' })
+    await this.clienteService.listaCiudad(cod).then((resp: any) => {
+      this.arrCiudad = []
+      this.arrCiudad = resp
+      if (departamento.touched) {
+        this.clienteForm.patchValue({ ciudad: '', distrito: '' })
+      } else {
+        if (this.codCiudad.length == 0) {
+          this.clienteForm.patchValue({ ciudad: '1501' })
         } else {
-          if (this.codCiudad.length == 0) {
-            this.clienteForm.patchValue({ ciudad: '1501' })
-          } else {
-            this.clienteForm.patchValue({ ciudad: this.codCiudad })
-          }
+          this.clienteForm.patchValue({ ciudad: this.codCiudad })
         }
-      })
-      .catch((err) => {
-        console.log(err);
-        this.toolsService.mostrarAlerta(err.msg, 'error')
-      })
+      }
+    }).catch((err) => {
+      console.log(err);
+      this.toolsService.mostrarAlerta(err.msg, 'error')
+    })
 
   }
 
@@ -801,32 +818,27 @@ export class ClienteComponent implements OnInit {
     let ciudad = this.clienteForm.controls.ciudad
     let cod: string
     cod = ciudad.value
-    this.clienteService.listaDistrito(cod)
-      .then((resp) => {
-        this.arrDistrito = []
-        this.arrDistrito.push(...resp)
-        if (ciudad.touched) {
-          this.clienteForm.patchValue({ distrito: '' })
+    this.clienteService.listaDistrito(cod).then((resp: any) => {
+      this.arrDistrito = []
+      this.arrDistrito = resp
+      if (ciudad.touched) {
+        this.clienteForm.patchValue({ distrito: '' })
+      } else {
+        if (this.codDistrito.length == 0) {
+          this.clienteForm.patchValue({ distrito: '150101' })
+        } else {
+          this.clienteForm.patchValue({ distrito: this.codDistrito })
         }
-        else {
-          if (this.codDistrito.length == 0) {
-            this.clienteForm.patchValue({ distrito: '150101' })
-          } else {
-            this.clienteForm.patchValue({ distrito: this.codDistrito })
-          }
-        }
-      })
-      .catch((err) => {
-        console.log(err);
-        this.toolsService.mostrarAlerta(err.msg, 'error')
-      })
+      }
+    }).catch((err) => {
+      console.log(err);
+      this.toolsService.mostrarAlerta(err.msg, 'error')
+    })
 
   }
-
   //#endregion
 
   //#region guardarErp
-
   listaPrecios(listaPrecioActiva: string) {
     let objListaPrecio = []
     for (let i = 1; i <= 7; i++) {
@@ -863,6 +875,7 @@ export class ClienteComponent implements OnInit {
     }
     return JSON.stringify(objListaFormaPago)
   }
+
   Lista_detracciones_elegidos() {
     let objListaFormaPago = [
       {
@@ -944,12 +957,35 @@ export class ClienteComponent implements OnInit {
       Copy_mail: '',
       Controlar_linea: 'N',
       Exonerado: 'N',
-      Detraccion: ''
+      Detraccion: '',
+      Agencia_Transporte: datos.agencia,
     }
 
   }
-
-
   //#endregion
+
+  openModalAgencia() {
+    this.modalOpenAgencia = true;
+  }
+
+  agenciaSeleccionada(event: any) {
+
+    this.modalOpenAgencia = false;
+    if (event.detail.role !== 'confirmar') {
+      return;
+    }
+
+    const agencia = event.detail.data;
+
+    if (!agencia) {
+      return;
+    }
+
+    this.clienteForm.patchValue({
+      agencia: agencia.codigo
+    });
+
+    console.log('Agencia seleccionada:', agencia);
+  }
 
 }

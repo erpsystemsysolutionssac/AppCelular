@@ -1,0 +1,112 @@
+
+<div class="selector-page">
+  <!-- HEADER -->
+  <div class="selector-header">
+
+    <button type="button" class="header-btn cancel-btn" (click)="cancelar()">
+      CANCELAR
+    </button>
+
+    <div class="header-title">
+      <h1>{{titulo}}</h1>
+      <span>Elige una opción</span>
+    </div>
+
+    <button type="button" class="header-btn done-btn" (click)="confirmar()">
+      CONFIRMAR
+    </button>
+
+  </div>
+
+
+  <!-- CONTENIDO -->
+  <div class="selector-content">
+
+    <!-- BUSCADOR -->
+    <div class="search-container">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <input type="text" [(ngModel)]="textoBusqueda" (input)="filtrarElementos()" placeholder="Buscar..." class="search-input">
+      <ion-icon *ngIf="textoBusqueda" name="close-circle" class="clear-icon" (click)="limpiarBusqueda()"></ion-icon>
+    </div>
+
+
+    <!-- TITULO LISTADO -->
+    <div class="list-title">
+      <ion-icon name="list-outline"></ion-icon>
+      <span>ELEMENTOS DISPONIBLES</span>
+    </div>
+
+
+    <!-- LISTADO -->
+    <div class="element-list">
+
+      <div *ngFor="let elemento of elementosFiltrados" class="element-item" [class.selected]="elemento.codigo === elementoSeleccionado?.codigo" (click)="seleccionar(elemento)">
+
+        <!-- ICONO / IMAGEN -->
+        <div class="element-image">
+          <img *ngIf="elemento.imagen" [src]="elemento.imagen" [alt]="elemento.nombre">
+          <ion-icon *ngIf="!elemento.imagen" name="cube-outline"></ion-icon>
+        </div>
+
+        <!-- INFORMACIÓN -->
+        <div class="element-info">
+          <div class="element-name">{{ elemento.nombre }}</div>
+
+          <div class="element-description" *ngIf="elemento.descripcion">
+            {{ elemento.descripcion }}
+          </div>
+        </div>
+
+
+        <!-- RADIO -->
+        <div class="radio-container">
+          <div class="custom-radio" [class.checked]="elemento.codigo === elementoSeleccionado?.codigo">
+            <ion-icon *ngIf="elemento.codigo === elementoSeleccionado?.codigo" name="checkmark-outline"></ion-icon>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- SIN RESULTADOS -->
+      <div *ngIf="elementosFiltrados.length === 0" class="empty-state">
+
+        <ion-icon name="search-outline"></ion-icon>
+        <strong>No se encontraron elementos</strong>
+        <span>Intenta realizar otra búsqueda</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="selector-footer">
+
+    <div class="selection-info">
+
+      <div class="info-icon">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </div>
+
+      <span>
+        <strong *ngIf="elementoSeleccionado">
+          Se seleccionará 1 elemento
+        </strong>
+
+        <strong *ngIf="!elementoSeleccionado">
+          Selecciona un elemento
+        </strong>
+      </span>
+
+    </div>
+
+
+    <button type="button" class="confirm-btn" [disabled]="!elementoSeleccionado" (click)="confirmar()">
+      Confirmar selección
+    </button>
+
+  </div>
+</div>

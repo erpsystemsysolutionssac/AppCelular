@@ -21,7 +21,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./lista-articulos.component.scss'],
 })
 export class ListaArticulosComponent implements OnInit {
-  public formulario: FormGroup;
+  public formulario!: FormGroup;
 
   public listaArticulos: Articulo[] = [];
 
@@ -34,8 +34,8 @@ export class ListaArticulosComponent implements OnInit {
   public refreshDisabled: boolean = false;
   private textoBusqueda: string = '';
 
-  private subscricion: Subscription = null;
-  public modulo: string;
+  private subscricion: Subscription = new Subscription();
+  public modulo: string = '';
 
   descuentoVendedor: number = 0;
 
@@ -50,12 +50,12 @@ export class ListaArticulosComponent implements OnInit {
     private carritoService: CarritoService
   ) { }
 
-  @ViewChild('elScroll') elScroll: CdkVirtualScrollViewport;
-  @ViewChild('filtroSelect') filtroSelect: IonSelect;
-  @ViewChild('listapreciosSelect') listapreciosSelect: IonSelect;
+  @ViewChild('elScroll') elScroll!: CdkVirtualScrollViewport;
+  @ViewChild('filtroSelect') filtroSelect!: IonSelect;
+  @ViewChild('listapreciosSelect') listapreciosSelect!: IonSelect;
 
   async ngOnInit() {
-    this.modulo = localStorage.getItem('modulo');
+    this.modulo = localStorage.getItem('modulo') || '';
 
     this.formulario = this.form.group({
       buscar: [''],
@@ -83,7 +83,7 @@ export class ListaArticulosComponent implements OnInit {
       if (data && this.listaPrecioCliente != await this.productoService.getListaPrecioCliente()) {
         let idLoading = await this.toolsService.mostrarCargando('Cargando Articulos')
         this.listaArticulos = []
-    
+
         const res = await this.consultarArticulos('');
         if (res == 'acabo') {
           this.toolsService.ocultarCargando(idLoading)
@@ -107,7 +107,7 @@ export class ListaArticulosComponent implements OnInit {
     this.consultarArticulos(inpBuscar.value)
   }
 
-  async refresherArticulos(event) {
+  async refresherArticulos(event: any) {
 
     this.listaArticulos = [];
     this.limite = environment.limiteArticulos;
@@ -159,8 +159,8 @@ export class ListaArticulosComponent implements OnInit {
   }
 
   restarCantidad(articulo: Articulo) {
-    if(articulo.cantidad > 0)
-    articulo.cantidad -= 1;
+    if (articulo.cantidad > 0)
+      articulo.cantidad -= 1;
 
     this.calcularValores(articulo.codigo, articulo);
   }
@@ -200,7 +200,7 @@ export class ListaArticulosComponent implements OnInit {
 
     //Código editado
     console.log(articulo)
-    let descuento_maximo=100
+    let descuento_maximo = 100
     switch (tipoDescuento) {
       case 'desc02':
         if (isNaN(articulo.descuento) || articulo.descuento <= 0) {
@@ -254,10 +254,10 @@ export class ListaArticulosComponent implements OnInit {
 
       // Aplica descuento de promocion si existe
       if (!articulo.check_descuento3 && articulo.listaDescuentos?.length) {
-        const descuentoAplicable = articulo.listaDescuentos.find(element => 
-          element.codigo == lista.codigo && 
-          element.unidad == lista.unidad && 
-          articulo.cantidad >= element.minimo && 
+        const descuentoAplicable = articulo.listaDescuentos.find(element =>
+          element.codigo == lista.codigo &&
+          element.unidad == lista.unidad &&
+          articulo.cantidad >= element.minimo &&
           articulo.cantidad <= element.maximo
         );
 
@@ -268,12 +268,14 @@ export class ListaArticulosComponent implements OnInit {
           } else {
             monto_descuento = descuentoAplicable.descuento;
           }
+          lista.desc3 = descuentoAplicable.descuento;
           lista.otroDesc = descuentoAplicable.descuento;
-          articulo.descuento3 = lista.otroDesc;
-        } else {
-          lista.otroDesc = 0;
-          articulo.descuento3 = 0;
-        }
+          articulo.descuento3 = descuentoAplicable.descuento;
+        } 
+        // else {
+        //   lista.otroDesc = 0;
+        //   articulo.descuento3 = 0;
+        // }
       }
 
       // Ajusta precio por rango si aplica
@@ -289,7 +291,7 @@ export class ListaArticulosComponent implements OnInit {
 
       // Ajusta precio por rango si aplica
       let monto = this.toolsService.redondear(lista.precioOriginal) * articulo.cantidad;
-      
+
       if (articulo.descuento > 0) {
         if (articulo.descuento_monto_porcentaje == "P") {
           lista.monto = monto * ((100 - articulo.descuento) / 100)
@@ -328,7 +330,7 @@ export class ListaArticulosComponent implements OnInit {
       articulo.check_bonificacion = false;
     }
 
-    let data: DetalleVenta = {Cantidad: 0, Codigo: '', Nombre: '', Codigo_Unidad: '', Unidad: '', Comision_porcentaje: 0, Factor: 0, Unit: 0, Desc1: 0, Desc2: 0, Desc3: 0, Desc4: 0, Igv_Art: 0, Perpecion_porc: 0, imagen_1: '', moneda: '', tipo_descuento: 'P', check_bonificacion: false};
+    let data: DetalleVenta = { Cantidad: 0, Codigo: '', Nombre: '', Codigo_Unidad: '', Unidad: '', Comision_porcentaje: 0, Factor: 0, Unit: 0, Desc1: 0, Desc2: 0, Desc3: 0, Desc4: 0, Igv_Art: 0, Perpecion_porc: 0, imagen_1: '', moneda: '', tipo_descuento: 'P', check_bonificacion: false };
 
     data.Cantidad = articulo.cantidad;
     data.Codigo = articulo.codigo;
@@ -348,7 +350,7 @@ export class ListaArticulosComponent implements OnInit {
             }
           }
         });
-      } 
+      }
     }
 
     data.Desc1 = 0;
@@ -367,23 +369,23 @@ export class ListaArticulosComponent implements OnInit {
 
     this.carritoService.agregarCarritov2(data);
     this.toolsService.mostrarAlerta(`${articulo.nombre} agregado al Carrito`, 'success', 1000)
-    
+
     // await this.buscarBonificaciones(objArticulo);
   }
 
-  async mostrarModalPromociones(documento: any){
+  async mostrarModalPromociones(documento: any) {
     const modal = await this.modalCtrl.create({
       component: ModalPromocionesComponent,
       componentProps: {
-          documento: documento
+        documento: documento
       }
     });
-    
+
     await modal.present();
   }
 
-  async buscarBonificaciones(dataArticulo: Articulo){
-   
+  async buscarBonificaciones(dataArticulo: Articulo) {
+
     // let dataBonificado: dataBonificado = {
     //   codigo_articulo: dataArticulo.codigo,
     //   fecha: this.loginService.datosUsu.fecha_trabajo_sistema,
@@ -401,7 +403,7 @@ export class ListaArticulosComponent implements OnInit {
     //     for (let i = 0; i < resp.length; i++) {
     //       objArticuloBonificado = {}
     //       const element = resp[i];
-      
+
     //       objArticuloBonificado.check_bonificacion = true;
     //       objArticuloBonificado.codigo = element.codigo;
     //       objArticuloBonificado.cantidad = element.cantidad;
@@ -426,9 +428,9 @@ export class ListaArticulosComponent implements OnInit {
     //       }]; 
     //       objArticuloBonificado.listaDescuentos = [];
     //       objArticuloBonificado.listaPreciosRango = [];
-          
+
     //       this.carritoService.agregarCarrito(objArticuloBonificado)
-          
+
     //     }
     //     this.toolsService.mostrarAlerta(`Productos bonificados agregados al Carrito`, 'success', 1000)
     //   }
@@ -448,8 +450,8 @@ export class ListaArticulosComponent implements OnInit {
     await modal.present();
 
     const { data } = await modal.onDidDismiss();
-    if(data){
-      this.carritoService.documentoPendienteSeleccionado = data; 
+    if (data) {
+      this.carritoService.documentoPendienteSeleccionado = data;
       this.router.navigate(['../carrito'], { relativeTo: this.route })
     }
   }
@@ -492,6 +494,38 @@ export class ListaArticulosComponent implements OnInit {
       this.toolsService.ocultarCargando(idLoading)
     }
   }
+
+  tieneDescuento(articulo: any): boolean {
+    const descuento02 = Number(articulo.descuento) || 0;
+    const descuento03 = Number(articulo.descuento3) || 0;
+
+    if (articulo.descuento_monto_porcentaje === 'P') {
+      return descuento02 > 0 || descuento03 > 0;
+    }
+
+    if (articulo.descuento_monto_porcentaje === 'M') {
+      return descuento02 > 0 || descuento03 > 0;
+    }
+
+    return false;
+  }
+
+  // precioConDescuento(articulo: any, precio: number): number {
+  //   let precioFinal = Number(precio) || 0;
+
+  //   const descuento02 = Number(articulo.descuento) || 0;
+  //   const descuento03 = Number(articulo.descuento3) || 0;
+
+  //   if (articulo.descuento_monto_porcentaje === 'P') {
+  //     precioFinal -= precioFinal * (descuento02 / 100);
+  //     precioFinal -= precioFinal * (descuento03 / 100);
+  //   } else if (articulo.descuento_monto_porcentaje === 'M') {
+  //     precioFinal -= descuento02;
+  //     precioFinal -= descuento03;
+  //   }
+
+  //   return Math.max(0, precioFinal);
+  // }
 
   get filtroBuscar() {
     return this.formulario.value.filtro

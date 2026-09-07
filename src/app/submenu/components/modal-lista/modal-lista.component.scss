@@ -1,0 +1,619 @@
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.selector-page {
+  --background: #ffffff;
+  background: #ffffff;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.selector-header {
+  height: 68px;
+
+  display: grid;
+  grid-template-columns: 80px 1fr 80px;
+
+  align-items: center;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #f1f2f5;
+
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+
+/* BOTONES HEADER */
+
+.header-btn {
+  border: none;
+  background: transparent;
+
+  height: 42px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  padding: 0;
+}
+
+.cancel-btn {
+  color: #65708a;
+  text-align: left;
+}
+
+.done-btn {
+  color: #ff7900;
+  text-align: right;
+}
+
+
+/* TITULO */
+
+.header-title {
+  text-align: center;
+
+  h1 {
+    margin: 0;
+
+    color: #111d45;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 22px;
+  }
+
+  span {
+    display: block;
+
+    margin-top: 1px;
+
+    color: #73809b;
+
+    font-size: 13px;
+    font-weight: 400;
+  }
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.selector-content {
+  padding: 0 21px 105px;
+}
+
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.search-container {
+  height: 48px;
+
+  margin-top: 10px;
+  margin-bottom: 17px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 14px;
+
+  background: #f7f8fb;
+
+  border: 1px solid #eef0f5;
+
+  border-radius: 14px;
+
+  box-shadow: 0 3px 10px rgba(30, 40, 70, 0.04);
+
+  transition: all 0.2s ease;
+
+  &:focus-within {
+    border-color: rgba(255, 121, 0, 0.45);
+
+    background: #ffffff;
+
+    box-shadow:
+      0 0 0 3px rgba(255, 121, 0, 0.08);
+  }
+}
+
+
+.search-icon {
+  color: #77839b;
+
+  font-size: 23px;
+
+  flex-shrink: 0;
+}
+
+
+.search-input {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 100%;
+
+  margin-left: 12px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #1b284d;
+
+  font-size: 14px;
+
+  font-family: inherit;
+
+  &::placeholder {
+    color: #9ba4b8;
+  }
+}
+
+
+.clear-icon {
+  color: #bdc3cf;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  margin-left: 8px;
+}
+
+
+/* =========================================
+   TITULO DEL LISTADO
+========================================= */
+
+.list-title {
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  color: #687590;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.7px;
+
+  ion-icon {
+    color: #315cff;
+
+    font-size: 16px;
+  }
+}
+
+
+/* =========================================
+   LISTADO
+========================================= */
+
+.element-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 8px 4px 15px;
+
+  /* Scroll más suave en móviles */
+  -webkit-overflow-scrolling: touch;
+
+  /* Firefox */
+  scrollbar-width: thin;
+
+
+  height: calc(100vh - 245px);
+}
+
+
+/* =========================================
+   ELEMENTO
+========================================= */
+
+.element-item {
+  min-height: 57px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 8px 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #e9ebf0;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 7px rgba(25, 35, 65, 0.035);
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &:hover {
+    border-color: #d8dce5;
+  }
+
+
+  /* ELEMENTO SELECCIONADO */
+
+  &.selected {
+    border-color: #ff7a00;
+
+    background: linear-gradient(90deg,
+        #fff9f4 0%,
+        #fffaf7 100%);
+
+    box-shadow:
+      0 3px 10px rgba(255, 121, 0, 0.06);
+  }
+}
+
+
+/* =========================================
+   IMAGEN
+========================================= */
+
+.element-image {
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  background: #f5f6fa;
+
+  img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+
+  ion-icon {
+    color: #7c879c;
+
+    font-size: 20px;
+  }
+}
+
+
+/* =========================================
+   INFORMACIÓN
+========================================= */
+
+.element-info {
+  flex: 1;
+
+  min-width: 0;
+
+  margin-left: 13px;
+}
+
+
+.element-name {
+  color: #16234a;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 18px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+.element-description {
+  margin-top: 1px;
+
+  color: #7e899f;
+
+  font-size: 11px;
+
+  line-height: 15px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   RADIO PERSONALIZADO
+========================================= */
+
+.radio-container {
+  width: 30px;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  margin-left: 8px;
+}
+
+
+.custom-radio {
+  width: 19px;
+  height: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #c9ced8;
+
+  border-radius: 50%;
+
+  transition: all 0.18s ease;
+
+  ion-icon {
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: bold;
+  }
+
+
+  &.checked {
+    width: 20px;
+    height: 20px;
+
+    border-color: #ff7900;
+
+    background: #ff7900;
+
+    box-shadow:
+      0 0 0 3px rgba(255, 121, 0, 0.08);
+  }
+}
+
+
+/* =========================================
+   SIN RESULTADOS
+========================================= */
+
+.empty-state {
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #7b8599;
+
+  ion-icon {
+    margin-bottom: 10px;
+
+    font-size: 35px;
+
+    color: #b4bac7;
+  }
+
+  strong {
+    color: #45516a;
+
+    font-size: 14px;
+  }
+
+  span {
+    margin-top: 4px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.selector-footer {
+  position: fixed;
+
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+
+  min-height: 57px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 7px 9px 7px 11px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border: 1px solid #eceef3;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 -3px 20px rgba(25, 35, 65, 0.07);
+
+  z-index: 30;
+}
+
+
+/* INFORMACION */
+
+.selection-info {
+  flex: 1;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #718099;
+
+  font-size: 10px;
+
+  line-height: 13px;
+}
+
+
+.info-icon {
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f1f5ff;
+
+  ion-icon {
+    color: #315cff;
+
+    font-size: 16px;
+  }
+}
+
+
+/* BOTON CONFIRMAR */
+
+.confirm-btn {
+  height: 38px;
+
+  padding: 0 20px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: #ff7900;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 10px rgba(255, 121, 0, 0.20);
+
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+
+  &:disabled {
+    background: #e2e4e9;
+
+    color: #a3a8b2;
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+  }
+}
+
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .selector-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .selector-header {
+    grid-template-columns: 65px 1fr 65px;
+
+    padding: 0 10px;
+  }
+
+  .header-btn {
+    font-size: 12px;
+  }
+
+  .header-title h1 {
+    font-size: 16px;
+  }
+
+  .confirm-btn {
+    padding: 0 14px;
+
+    font-size: 11px;
+  }
+
+  .selection-info {
+    font-size: 9px;
+  }
+
+}

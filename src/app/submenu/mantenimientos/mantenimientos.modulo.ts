@@ -9,6 +9,7 @@ import { SharedModule } from 'src/app/shared.module';
 import { AgenciaComponent } from './agencia/agencia.component';
 import { VendedorComponent } from './vendedor/vendedor.component';
 import { ArticuloComponent } from './articulo/articulo.component';
+import { ComponentesModule } from '../components/componentes.module';
 
 @NgModule({
   declarations: [
@@ -24,7 +25,9 @@ import { ArticuloComponent } from './articulo/articulo.component';
     ReactiveFormsModule,
     SwiperModule,
     ImageCropperModule,
-    SharedModule
+    SharedModule,
+
+    ComponentesModule
   ],
   exports: [
     ClienteComponent,

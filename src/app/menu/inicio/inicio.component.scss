@@ -1,163 +1,579 @@
-ion-menu-button {
-    color: var(--ion-color-primary);
-  }
+// ion-menu-button {
+//     color: var(--ion-color-primary);
+//   }
   
-#container {
-  text-align: center;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+// #container {
+//   text-align: center;
+//   position: absolute;
+//   left: 0;
+//   right: 0;
+//   top: 50%;
+//   transform: translateY(-50%);
+// }
+
+// #container strong {
+//   font-size: 20px;
+//   line-height: 26px;
+// }
+
+// #container p {
+//   font-size: 16px;
+//   line-height: 22px;
+//   color: #8c8c8c;
+//   margin: 0;
+// }
+
+// #container a {
+//   text-decoration: none;
+// }
+
+// ion-button{
+//   height: 100px;
+// }
+
+// ion-button.wrap {
+//   flex-wrap: wrap !important;
+// }
+// .custom-bg-tertiary{
+//   background-color: #5260ff;
+// }
+
+// .custom-bg-success{
+//   background-color: #2dd36f;
+// }
+
+// .custom-bg-secondary{
+//   background-color: #3dc2ff;
+// }
+
+// .custom-bg-primary{
+//   background-color:#3880ff;
+// }
+
+// .h-100px{
+//   height: 100px;
+// }
+
+// ion-icon{
+//   font-size: 32px;
+// }
+
+// .app-br-blue{
+//   border: 1px solid #5260ff; 
+// }
+
+// .app-br-red{
+//   border: 1px solid #ff7552; 
+// }
+
+// .app-br-orange {
+//   border: 1px solid #f3984e;
+// }
+
+// .app-br-green{
+//   border: 1px solid #2dd36f;
+// }
+
+// .app-br-sky{
+//   border: 1px solid #3dc2ff; 
+// }
+
+// .app-br-red{
+//   border: 1px solid #d33a3a; 
+// }
+
+// .app-card{
+//   border-radius: 5px; 
+//   box-shadow: 4px 4px 4px rgba(0,0,0,0.25); 
+//   cursor: pointer;
+// }
+
+// .app-bgd-blue{
+//   background: #5260ff;
+// }
+
+// .app-bgd-red{
+//   background: #ff7552; 
+// }
+
+// .app-bgd-orange {
+//   background: #f3984e;
+// }
+
+// .app-bgd-green{
+//   background: #2dd36f;
+// }
+
+// .app-bgd-sky{
+//   background: #3dc2ff;
+// }
+
+// .app-bgd-lgreen{
+//   background: #30ad94;
+// }
+
+// .app-bgd-red{
+//   background: #d33a3a
+// }
+
+// .app-card-header{
+//   height: 44px;
+//   align-items: center; 
+//   border-bottom: 2px solid #00000038; 
+//   border-top-left-radius: 3px;
+//   border-top-right-radius: 3px;
+// }
+
+// .app-icon{
+//   color: white;
+// }
+
+// .app-title{
+//   font-size: 16px; 
+//   font-weight: 600; 
+//   color: white;
+//   text-align: center;
+// }
+
+// .app-footer{
+//   border-bottom-left-radius: 3px;
+//   border-bottom-right-radius: 3px;
+// }
+
+// .app-footer-blue{
+//   align-items: center; 
+//   text-align: center; 
+// }
+
+// .app-icon-footer{
+//   display: flex; 
+//   justify-content: center; 
+//   align-items: center; 
+//   width: 100%; 
+//   color: white;
+// }
+
+// .ion-color-light {
+//   --ion-color-base: #3e56a1 !important;
+//   --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
+//   --ion-color-contrast: #fff !important;
+//   --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
+//   --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
+//   --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+// }
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.menu-content {
+  --background: #f5f7fb;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.menu-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 25px 25px 40px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-  color: #8c8c8c;
+
+/* =========================================================
+   SECCIÓN DEL MÓDULO
+========================================================= */
+
+.module-section {
+  margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   TÍTULO DEL MÓDULO
+========================================================= */
+
+.module-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.module-title h2 {
   margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
 }
 
-#container a {
-  text-decoration: none;
+.module-title span {
+  display: block;
+  margin-top: 0px;
+  font-size: 13px;
+  color: #8a94a6;
 }
 
-ion-button{
-  height: 100px;
+
+/* =========================================================
+   ICONO DEL TÍTULO
+========================================================= */
+
+.module-title-icon {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  font-size: 23px;
 }
 
-ion-button.wrap {
-  flex-wrap: wrap !important;
-}
-.custom-bg-tertiary{
-  background-color: #5260ff;
+.module-title-icon.ventas {
+  color: #2563eb;
+  background: #e8f0ff;
 }
 
-.custom-bg-success{
-  background-color: #2dd36f;
+.module-title-icon.compras {
+  color: #16a34a;
+  background: #e9f9ef;
 }
 
-.custom-bg-secondary{
-  background-color: #3dc2ff;
+.module-title-icon.planilla {
+  color: #7c3aed;
+  background: #f0eaff;
 }
 
-.custom-bg-primary{
-  background-color:#3880ff;
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.module-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
 }
 
-.h-100px{
-  height: 100px;
-}
 
-ion-icon{
-  font-size: 32px;
-}
+/* =========================================================
+   TARJETA
+========================================================= */
 
-.app-br-blue{
-  border: 1px solid #5260ff; 
-}
+.module-card {
+  min-height: 82px;
 
-.app-br-red{
-  border: 1px solid #ff7552; 
-}
+  display: flex;
+  align-items: center;
 
-.app-br-orange {
-  border: 1px solid #f3984e;
-}
+  padding: 14px 16px;
 
-.app-br-green{
-  border: 1px solid #2dd36f;
-}
+  background: #ffffff;
 
-.app-br-sky{
-  border: 1px solid #3dc2ff; 
-}
+  border-radius: 15px;
 
-.app-br-red{
-  border: 1px solid #d33a3a; 
-}
+  border: 1px solid #edf0f5;
 
-.app-card{
-  border-radius: 5px; 
-  box-shadow: 4px 4px 4px rgba(0,0,0,0.25); 
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+
   cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
-.app-bgd-blue{
-  background: #5260ff;
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.module-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.08);
 }
 
-.app-bgd-red{
-  background: #ff7552; 
+
+/* =========================================================
+   ICONO DE TARJETA
+========================================================= */
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  font-size: 24px;
+
+  margin-right: 14px;
 }
 
-.app-bgd-orange {
-  background: #f3984e;
+
+/* =========================================================
+   INFORMACIÓN
+========================================================= */
+
+.card-info {
+  flex: 1;
+  min-width: 0;
 }
 
-.app-bgd-green{
-  background: #2dd36f;
+.card-info h3 {
+  margin: 0;
+
+  color: #263238;
+
+  font-size: 16px;
+
+  font-weight: 600;
 }
 
-.app-bgd-sky{
-  background: #3dc2ff;
+.card-info span {
+  display: block;
+
+  margin-top: 0px;
+
+  color: #929aaa;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.app-bgd-lgreen{
-  background: #30ad94;
+
+/* =========================================================
+   FLECHA
+========================================================= */
+
+.card-arrow {
+  font-size: 20px;
+
+  margin-left: 10px;
+
+  color: #b7beca;
+
+  transition: transform 0.2s ease;
 }
 
-.app-bgd-red{
-  background: #d33a3a
+.module-card:hover .card-arrow {
+  transform: translateX(3px);
 }
 
-.app-card-header{
-  height: 44px;
-  align-items: center; 
-  border-bottom: 2px solid #00000038; 
-  border-top-left-radius: 3px;
-  border-top-right-radius: 3px;
+
+/* =========================================================
+   COLORES
+========================================================= */
+
+/* Azul */
+
+.module-card.blue .card-icon {
+  color: #2563eb;
+  background: #eaf1ff;
 }
 
-.app-icon{
-  color: white;
+.module-card.blue:hover {
+  border-color: #cbdcff;
 }
 
-.app-title{
-  font-size: 16px; 
-  font-weight: 600; 
-  color: white;
-  text-align: center;
+
+/* Rojo */
+
+.module-card.red .card-icon {
+  color: #dc2626;
+  background: #ffeded;
 }
 
-.app-footer{
-  border-bottom-left-radius: 3px;
-  border-bottom-right-radius: 3px;
+.module-card.red:hover {
+  border-color: #ffd0d0;
 }
 
-.app-footer-blue{
-  align-items: center; 
-  text-align: center; 
+
+/* Naranja */
+
+.module-card.orange .card-icon {
+  color: #ea580c;
+  background: #fff1e8;
 }
 
-.app-icon-footer{
-  display: flex; 
-  justify-content: center; 
-  align-items: center; 
-  width: 100%; 
-  color: white;
+.module-card.orange:hover {
+  border-color: #ffd8bf;
 }
 
-.ion-color-light {
-  --ion-color-base: #3e56a1 !important;
-  --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
-  --ion-color-contrast: #fff !important;
-  --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
-  --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
-  --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+
+/* Celeste */
+
+.module-card.sky .card-icon {
+  color: #0284c7;
+  background: #e7f7ff;
+}
+
+.module-card.sky:hover {
+  border-color: #c8edff;
+}
+
+
+/* Verde */
+
+.module-card.green .card-icon {
+  color: #16a34a;
+  background: #eaf9ef;
+}
+
+.module-card.green:hover {
+  border-color: #c9efd5;
+}
+
+
+/* Morado */
+
+.module-card.purple .card-icon {
+  color: #7c3aed;
+  background: #f1ebff;
+}
+
+.module-card.purple:hover {
+  border-color: #ddd0ff;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .menu-container {
+    padding: 20px 16px 30px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .module-card {
+    min-height: 76px;
+    padding: 12px;
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 21px;
+    margin-right: 10px;
+  }
+
+  .card-info h3 {
+    font-size: 14px;
+  }
+
+  .card-info span {
+    font-size: 11px;
+  }
+
+  .card-arrow {
+    font-size: 18px;
+  }
+}
+
+
+/* =========================================================
+   CELULARES
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .menu-container {
+    padding: 15px 12px 25px;
+  }
+
+  .module-section {
+    margin-bottom: 24px;
+  }
+
+  .module-title {
+    margin-bottom: 11px;
+  }
+
+  .module-title-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .module-title h2 {
+    font-size: 18px;
+  }
+
+  .module-title span {
+    font-size: 12px;
+  }
+
+  .module-grid {
+    gap: 9px;
+  }
+
+  .module-card {
+    min-height: 72px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    margin-right: 8px;
+
+    border-radius: 10px;
+
+    font-size: 19px;
+  }
+
+  .card-info h3 {
+    font-size: 14px;
+  }
+
+  .card-info span {
+    font-size: 11px;
+  }
+
+  .card-arrow {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   CELULARES MUY PEQUEÑOS
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .module-card {
+    min-height: 70px;
+  }
+
 }

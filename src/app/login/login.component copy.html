@@ -1,0 +1,194 @@
+<!-- 
+<ion-card class="my-auto py-1" >
+  <ion-card-header>
+     
+    <div class="row">
+      <div class="col-4 mx-auto">
+        <img src="../../assets/icon_empresa.png" class="img-fluid rounded">
+      </div>
+    </div>
+    <ion-card-title class="ion-text-center title mt-4"  >Login</ion-card-title>
+  </ion-card-header>
+  
+    <ion-card-content *ngIf="!rucInicioValido">
+      <ion-item>
+        <ion-input label="RUC" labelPlacement="floating" placeholder="Ingrese su Ruc" type="number" max="13" #rucInicio ></ion-input>
+      </ion-item>
+      <ion-button expand="block"  shape="round" class="my-3" (click)="verificarRuc()"  >
+          Iniciar Sesion
+      </ion-button>
+
+    </ion-card-content>
+
+    <ion-card-content *ngIf="rucInicioValido">
+
+
+        <form [formGroup]="loginForm" (ngSubmit)="logear(loginForm)">
+          <ion-list>
+            <ion-item>
+              <ion-select placeholder="Empresas" formControlName="codigo_empresa" interface="action-sheet" 
+              (ionChange)="empresaSelect($event)" >
+                <ion-select-option [value]="empresa.ccod_empresa" *ngFor="let empresa of listaEmpresa; let i =index;">{{empresa.cnum_ruc}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <ion-select placeholder="Punto de Venta" formControlName="ptoVenta" interface="action-sheet" >
+                <ion-select-option [value]="punto.ccod_almacen" *ngFor="let punto of listaPtoVenta; let i =index;"
+                 >{{punto.cnom_almacen}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <ion-select placeholder="Unidad de Negocio" formControlName="undNegocio" interface="action-sheet" >
+                <ion-select-option [value]="und.erp_codune" *ngFor="let und of listaUndNegocio; let i =index;"
+                 >{{und.erp_nomune}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+              <ion-select [interfaceOptions]="cencosAlertOptions" placeholder="Centros de Costos" formControlName="ctrCostos" >
+                <ion-select-option [value]="centro.ccod_cencos" *ngFor="let centro of listaCtroCostos; let i =index;">{{centro.cnom_cencos}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+        
+          <ion-item>
+            <ion-input label="Usuario" labelPlacement="floating" formControlName="usuario" placeholder="Ingrese su Usuario" type="text"></ion-input>
+            <ion-note *ngIf="usuario.invalid && (usuario.dirty || usuario.touched || submited)" color="danger">Ingrese un usuario</ion-note>
+          </ion-item>
+          
+          <ion-item>
+            <ion-input label="Contraseña" labelPlacement="floating" formControlName="password" placeholder="Ingrese su Contraseña" type="password"></ion-input>
+            <ion-note *ngIf="password.invalid &&  (password.dirty || password.touched || submited) " color="danger">Ingrese una contraseña</ion-note>
+          </ion-item>
+          
+          <ion-button type="submit" expand="block"  shape="round" class="my-3" >
+              Iniciar Sesion
+          </ion-button>
+          
+        </form>
+
+      </ion-card-content>
+
+</ion-card>
+ -->
+
+ <div class="login-page">
+
+  <!-- Decoración superior -->
+  <div class="login-decoration login-decoration-left"></div>
+  <div class="login-decoration login-decoration-right"></div>
+
+  <div class="login-container">
+
+    <!-- LOGO -->
+    <div class="logo-container">
+      <img
+        src="../../assets/icon_empresa.png"
+        class="empresa-logo"
+        alt="ERP Systems">
+    </div>
+
+    <!-- BIENVENIDA -->
+    <div class="welcome-container">
+      <h1>Bienvenido</h1>
+      <p>Ingresa tu RUC para continuar</p>
+    </div>
+
+    <!-- CARD LOGIN -->
+    <ion-card class="login-card">
+
+      <ion-card-content>
+
+        <!-- Icono -->
+        <div class="login-icon">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+
+        <div class="login-title">
+          <h2>Iniciar sesión</h2>
+          <p>Ingresa tu RUC registrado en el sistema</p>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div *ngIf="!rucInicioValido" class="login-form">
+
+          <ion-item
+            class="ruc-item"
+            lines="none">
+
+            <ion-icon
+              slot="start"
+              name="business-outline"
+              class="input-icon">
+            </ion-icon>
+
+            <ion-input
+              label="RUC"
+              labelPlacement="floating"
+              placeholder="Ingrese su RUC"
+              type="tel"
+              inputmode="numeric"
+              maxlength="11"
+              #rucInicio>
+            </ion-input>
+
+          </ion-item>
+
+          <!-- BOTÓN -->
+          <ion-button
+            expand="block"
+            shape="round"
+            class="login-button"
+            (click)="verificarRuc()">
+
+            <ion-icon
+              slot="start"
+              name="lock-closed-outline">
+            </ion-icon>
+
+            INICIAR SESIÓN
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- CARACTERÍSTICAS -->
+    <div class="security-features">
+
+      <div class="security-item">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <span>Seguro</span>
+      </div>
+
+      <div class="security-separator"></div>
+
+      <div class="security-item">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>Rápido</span>
+      </div>
+
+      <div class="security-separator"></div>
+
+      <div class="security-item">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>Confiable</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="login-footer">
+    <div class="footer-wave"></div>
+
+    <div class="footer-content">
+      <strong>ERP SYSTEMS</strong>
+      <span>Todos los derechos reservados</span>
+    </div>
+  </div>
+
+</div>

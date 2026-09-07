@@ -3,169 +3,341 @@ cdk-virtual-scroll-viewport {
     width: 100%;
 }
 
-ion-card-title {
+.producto-card {
+    margin: 6px;
+    padding: 10px 10px 8px 10px;
+    border: 1px solid #d9e1ec;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    background: #fff;
+}
+
+.producto-titulo {
+    margin-bottom: 5px;
+}
+
+.producto-nombre {
+    color: #063b78;
     font-size: 14px;
+    font-weight: 700;
+    line-height: 17px;
+    text-transform: uppercase;
 }
 
-ion-input.custom-input {
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    text-align: center;
-    --border-style: none;
-    font-size: 17px;
-    --padding-start: 0px;
-    min-height: 24px;
-}
-
-ion-button.custom-button {
-    --border-color: transparent;
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    --padding-start: 0px;
-    --padding-end: 0px;
-    --border-style: none;
-    --box-shadow: 0;
-    font-size: 15px;
-    --background: white;
-    --color: black;
-}
-
-.button-small {
-    height: 1.7em;
-}
-
-.border-suma {
-    border-radius: 20px;
-}
-
-.color-border {
-    border-color: #fd821a !important;
-
-}
-
-
-ion-item.list {
-    --padding-bottom: 0px;
-    --padding-end: 0px;
-    --padding-start: 0px;
-    --padding-top: 0px;
-    --inner-padding-start: 0px;
-    --inner-padding-end: 0px;
-    --inner-padding-top: 0px;
-    --inner-padding-bottom: 0px;
-    --min-height: auto;
-}
-
-.p-custom {
-    padding: 0.05rem !important;
-}
-
-.moneda {
-    font-size: 10px;
-    background-image: none;
-    padding-right: 9px;
-    padding-left: 9px;
-    font-size: 14px;
-    padding: 2px;
-}
-
-.moneda:focus {
-    border-color: none;
-    box-shadow: none;
-}
-
-.table-fs {
-    font-size: 13.5px;
-
-}
-
-.btn-ver-lista {
+.producto-codigo {
+    color: #718096;
     font-size: 11px;
-    text-decoration: none;
+    line-height: 14px;
 }
 
-.btn-ver-lista:focus {
-    box-shadow: none;
+.producto-contenido {
+    display: flex;
+    gap: 8px;
 }
 
-.btnPrecio {
-    --padding-top: 0px;
-    --padding-bottom: 0px;
-    margin-top: 0px;
-    margin-bottom: 4px;
-    margin-left: 2px;
-    margin-right: 2px;
-    height: 17.5px;
-    --padding-start: 2px;
-    --padding-end: 2px;
+.producto-imagen {
+    width: 43%;
+    min-width: 145px;
+}
+
+.producto-imagen ion-img {
+    width: 100%;
+    height: 115px;
+    object-fit: contain;
+    background: #f6f6f6;
+    border-radius: 8px;
+}
+
+.stock {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+    padding-left: 2px;
+    color: #0645ad;
     font-size: 12px;
 }
 
-.btnPrecioListaArticulos {
-    margin-left: 2px;
-    margin-right: 2px;
+.stock strong {
+    font-weight: 600;
+}
+
+.producto-opciones {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.opcion-fila {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.opcion-label {
+    color: #4b5563;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.descuento-label {
+    color: #008f58;
+}
+
+.cantidad-control,
+.descuento-control {
+    height: 36px;
+    border: 1px solid #d3dce8;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cantidad-control {
+    width: 112px;
+}
+
+.cantidad-control ion-button {
     --padding-start: 4px;
     --padding-end: 4px;
-    height: 20px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    margin: 0;
+    height: 30px;
+    color: #5590d7;
+}
+
+.cantidad-control ion-icon {
+    font-size: 19px;
+}
+
+.cantidad-input {
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    text-align: center;
     font-size: 12px;
-
-    --background: #fd821a;
-    --background-hover: #9ce0be;
-    --background-activated: #88f4be;
-    --background-focused: #88f4be;
-
-    --color: white;
-
-    --border-radius: 10px;
-    --border-color: #fd821a;
-    --border-style: solid;
-    --border-width: 1px;
-
-    --box-shadow: 0 2px 6px 0 rgb(0, 0, 0, 0.25);
-
-    --ripple-color: #9ce0be;
-
-    --padding-top: 10px;
-    --padding-bottom: 10px;
-        min-height: 21px;
+    width: 38px;
+    min-width: 38px;
+    color: #1f2937;
 }
 
-.color_descuento {
-    color: #44ac6d;
-    margin-top: 4px;
-    margin-bottom: 4px
+.descuento-control {
+    width: 75px;
+    padding: 0 9px;
+    justify-content: flex-end;
 }
 
-.itemDt {
-    --highlight-background: transparent;
-    --min-height: 16px;
-    height: 15px;
-    min-height: 15px;
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    --padding-end: 0px;
-    --padding-start: 0px;
+.descuento-input {
+    --padding-start: 0;
+    --padding-end: 2px;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    text-align: right;
+    font-size: 12px;
+    color: #008f58;
 }
 
-.itemDt.item-native {
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    --padding-end: 0px;
-    --padding-start: 0px;
-    padding-inline-end: 0;
-    --inner-padding-end: 0;
+.descuento-control span {
+    color: #008f58;
+    font-size: 12px;
+}
+
+.descuento3-fila {
+    justify-content: flex-end;
+}
+
+.descuento3-fila ion-checkbox {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    --size: 19px;
+}
+
+.producto-pie {
+    margin-top: 7px;
+    border-top: 1px solid #edf0f4;
+    padding-top: 5px;
+}
+
+.producto-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+}
+
+.btn-promociones {
+    border: 0;
+    background: transparent;
+    color: #0645ad;
+    font-size: 12px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-promociones ion-icon {
+    font-size: 16px;
+}
+
+.bonificacion {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #4b5563;
+    font-size: 12px;
+}
+
+.bonificacion ion-checkbox {
+    --size: 19px;
+    width: 19px;
+    height: 19px;
+}
+
+.precio-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+.precio-titulo>span {
+    color: #4b5563;
+    font-size: 12px;
+}
+
+.select-moneda {
+    width: 60px;
+    height: 29px;
+    border: 1px solid #d5dce6;
+    border-radius: 16px;
+    padding: 0 7px;
+    color: #0645ad;
+    background: #fff;
+    font-size: 12px;
+    text-align: center;
+}
+
+.precios-lista {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 1px;
+}
+
+.precio-item {
+    min-width: 58px;
+    text-align: center;
+}
+
+.precio-unidad {
+    color: #fff;
+    background: #ff6b17;
+    border-radius: 8px 8px 0 0;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 2px;
+}
+
+.precio-factor {
+    color: #666;
+    font-size: 9px;
+    padding: 1px 0;
+}
+
+.btn-precio {
+    width: 100%;
+    min-height: 38px;
+    border: 0;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background: #ff6b17;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+}
+
+.precio-original {
+    font-size: 9px;
+    line-height: 10px;
+    text-decoration: line-through;
+    opacity: .9;
+}
+
+.precio-final {
+    font-size: 13px;
+    line-height: 15px;
+    font-weight: 700;
+}
+
+.modal_descuentos_titulos,
+.modal_descuentos_body {
+    display: grid;
+    grid-template-columns: 2fr .8fr .8fr .8fr .8fr;
+}
+
+.modal_descuentos_titulos>div,
+.modal_descuentos_body>div {
+    border: 1px solid #ddd;
+    padding: 5px;
+    font-size: 11px;
+}
+
+.modal_descuentos_titulos {
+    font-weight: 700;
+    text-align: center;
+    background: #f3f6fa;
+}
+
+.modal_descuentos_body>div {
+    font-size: 10px;
 }
 
 
-.datosTecnicos {
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    --padding-end: 0px;
-    --padding-start: 0px;
-    --inner-padding-end: 0px !important;
+
+.sin-articulos {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  color: #777;
 }
 
-// datosTecnicos.
+.sin-articulos ion-icon {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.sin-articulos h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #444;
+}
+
+.sin-articulos p {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+
 
 
 image-cropper {

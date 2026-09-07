@@ -36,7 +36,7 @@ export class CarritoV2Component implements OnInit {
   public arrayCarrito: DetalleVenta[] = []
 
   public arrfiltroListaPrecio: filtroListaPrecio[] = []
-  public objCliente: Cliente = {}
+  public objCliente!: Cliente;
 
   public arrTipoDocumento: any[] = []
   public arrTalonario: any[] = []
@@ -46,10 +46,10 @@ export class CarritoV2Component implements OnInit {
   public arrVehiculos: any[] = [];
   public arrChoferes: any[] = [];
 
-  public facturaForm: FormGroup
-  public tipoCambio: number
+  public facturaForm!: FormGroup
+  public tipoCambio!: number
 
-  private ip: string
+  private ip!: string;
   private objFormaPago: FormaPago = {}
   public isSelecArticulo: boolean = false;
 
@@ -58,7 +58,7 @@ export class CarritoV2Component implements OnInit {
 
   public ubigeoOpen: boolean = false;
 
-  public websocket;
+  public websocket!: any;
 
   constructor(
     private clienteService: clienteService,
@@ -101,7 +101,7 @@ export class CarritoV2Component implements OnInit {
     })
     this.arrayCarrito = this.carritoService.arrayCarrito;
     this.arrfiltroListaPrecio = this.carritoService.arrfiltroListaPrecio
-    this.objCliente = this.carritoService.objCliente
+    this.objCliente = this.carritoService.objCliente 
 
     this.objVendedor = this.loginService.objVendedor
     await this.listarTipoDocuYTalo();
@@ -578,11 +578,11 @@ export class CarritoV2Component implements OnInit {
         guia_nitem: element.guia_nitem
       })
     });
-    console.log(filas_detalle);
+    // console.log(filas_detalle);
     return JSON.stringify(filas_detalle);
   }
 
-  async eventoAbrirModal(event) {
+  async eventoAbrirModal(event: any) {
     this.edicionCampo = true;
 
     const modal = await this.modalCtrl.create({
@@ -641,7 +641,7 @@ export class CarritoV2Component implements OnInit {
       });
     }
 
-    await this.clienteService.consultarCliente(data.Codigo_Cliente).then(async (resp) => {
+    await this.clienteService.consultarCliente(data.Codigo_Cliente).then(async (resp: any) => {
       console.log(resp);
       let dataCliente = resp[0];
 
@@ -759,6 +759,6 @@ export class CarritoV2Component implements OnInit {
   }
 
   get isUbigeoLlegada() {
-    return this.facturaForm.get('ubigeoLlegada').value;
+    return this.facturaForm.get('ubigeoLlegada')?.value;
   }
 }

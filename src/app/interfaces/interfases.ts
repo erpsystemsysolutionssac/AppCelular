@@ -127,6 +127,7 @@ export interface Cliente {
     cnom_distrito?: string;
     cnom_ciudad?: string;
     cnom_departamento?: string;
+    ccod_agencia_trasporte?: string;
     nombre_lista_precio?: string;
     situacion?: string;
     lat?:               number | null;

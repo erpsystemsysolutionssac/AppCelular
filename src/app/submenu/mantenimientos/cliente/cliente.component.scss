@@ -1,51 +1,489 @@
+/* =========================================================
+   HEADER
+========================================================= */
 
-.label-font{
-    font-size: 22px;
+.cliente-header {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    z-index: 10;
+}
+
+/* =========================================================
+   TITULO
+========================================================= */
+
+.cliente-top {
+    padding: 18px 16px 10px;
+    background: #ffffff;
+}
+
+.cliente-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.titulo-icono {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg,
+            #1769ff,
+            #4388ff);
+
+    color: white;
+
+    font-size: 28px;
+
+    box-shadow: 0 5px 14px rgba(23, 105, 255, .25);
+}
+
+.cliente-titulo h1 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #172033;
+}
+
+.cliente-titulo span {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #7a8495;
+}
+
+/* =========================================================
+   STEPPER
+========================================================= */
+
+.cliente-stepper {
+    display: flex;
+    align-items: center;
+
+    padding: 12px 20px 15px;
+
+    background: #ffffff;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 65px;
+
+    cursor: pointer;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid #d8dee8;
+
+    background: #ffffff;
+
+    color: #697386;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.step span {
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    color: #7c8492;
+
+    white-space: nowrap;
+}
+
+.step.active .step-circle,
+.step.completed .step-circle {
+    background: #2875e8;
+
+    border-color: #2875e8;
+
+    color: white;
+
+    box-shadow: 0 4px 10px rgba(40, 117, 232, .25);
+}
+
+.step.active span,
+.step.completed span {
+    color: #2875e8;
+
+    font-weight: 600;
+}
+
+.step-line {
+    flex: 1;
+
+    height: 2px;
+
+    margin: 0 4px;
+
+    background: #dfe4ec;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.cliente-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 10px 10px 30px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.form-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 3px 12px rgba(31, 41, 55, 0.06);
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.card-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #edf5ff;
+
+    color: #2875e8;
+
+    font-size: 20px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: #182235;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.card-header p {
+    margin: 2px 0 0;
+    color: #8992a2;
+    font-size: 11px;
+}
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.form-field {
+    position: relative;
+
+    margin-bottom: 14px;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.modern-input,
+.modern-select,
+.modern-textarea {
+    --background: #ffffff;
+
+    --border-color: #dce2ea;
+
+    --border-width: 1px;
+
+    --border-style: solid;
+
+    --border-radius: 11px;
+
+    --padding-start: 13px;
+
+    --padding-end: 13px;
+
+    --highlight-color-focused: #2875e8;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   DOCUMENTO + BUSQUEDA
+========================================================= */
+
+.documento-field {
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 8px;
+}
+
+.documento-field ion-input {
+    flex: 1;
+}
+
+.btn-search {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    --border-radius: 10px;
+    --background: #2875e8;
+    --box-shadow: none;
+    font-size: 10px;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+}
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.modern-textarea {
+    min-height: 80px;
+}
+
+
+/* =========================================================
+   MAPA
+========================================================= */
+
+.map-container {
+    width: 100%;
+    height: 100%;
+
+    padding-bottom: 80px;
 }
 
 #map {
-    height: 100%;
     width: 100%;
-  }
-
-ion-button.custom-button{
-    // --padding-bottom:15px;
-    // --padding-end:15px;
-    // --padding-start:15px;
-    // --padding-top:15px;
+    height: 100%;
 }
 
-ion-segment {
-    --background: #69a0ff;
-    border-radius: 20px;
-    
+/* =========================================================
+   FOTO
+========================================================= */
 
-}
-ion-segment-button{
-    height: 4px;
-    border-radius: 50px;
-    --background-checked:#306cd4;    
-}
+.foto-container {
+    padding: 16px;
 
+    padding-bottom: 100px;
 
-.center {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: auto;
-    margin-bottom: auto;
-    width: 50%;
+    max-width: 700px;
+
+    margin: auto;
 }
 
-.img-cropper{
-    // height: calc( 100% - 25px );
-    max-height:100%;
-    max-width: 100%;
+.foto-card {
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 3px 12px rgba(31, 41, 55, .06);
+}
+
+.foto-preview {
+    width: 100%;
+
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #f5f7fa;
+}
+
+.foto-imagen {
+    width: 100%;
+    max-height: 400px;
+
+    object-fit: contain;
+}
+
+.foto-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.cliente-footer {
+    background: rgba(255, 255, 255, .96);
+
+    border-top: 1px solid #e5e9f0;
+
+    box-shadow:
+        0 -3px 12px rgba(0, 0, 0, .06);
+
+    padding: 8px 5px;
+
+    --ion-toolbar-background: transparent;
+}
+
+.footer-buttons {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 6px;
+
+    padding: 0 4px;
+}
+
+.footer-buttons ion-button {
+    height: 35px;
+    margin: 0;
+    --border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-cancelar {
+    --border-color: #28b8ed;
+
+    --color: #28b8ed;
+}
+
+.btn-principal {
+    --background: #2875e8;
+
+    --color: white;
+
+    --box-shadow: 0 3px 8px rgba(40, 117, 232, .25);
 }
 
 
-image-cropper{
-    // --cropper-outline-color:#000000;
-    --cropper-overlay-color:rgba(0, 0, 0,1);
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (min-width: 768px) {
+
+    .cliente-top {
+        max-width: 900px;
+
+        margin: auto;
+
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .cliente-stepper {
+        max-width: 700px;
+
+        margin: auto;
+
+        justify-content: center;
+    }
+
+    .cliente-form {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
 }
 
+
+@media (max-width: 480px) {
+
+    .cliente-top {
+        padding-top: 12px;
+    }
+
+    .cliente-titulo h1 {
+        font-size: 20px;
+    }
+
+    .titulo-icono {
+        width: 46px;
+        height: 46px;
+
+        font-size: 24px;
+    }
+
+    .form-card {
+        padding: 15px;
+
+        border-radius: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}

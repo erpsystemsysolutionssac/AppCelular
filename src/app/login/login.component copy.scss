@@ -1,0 +1,458 @@
+// .title {
+//   font-size: 1.5rem;
+// }
+
+// ion-select {
+//   --placeholder-opacity: 1;
+//   width: 100%;
+//   justify-content: center;
+// }
+
+
+// ion-select::part(placeholder),
+// ion-select::part(text) {
+//   flex: 0 0 auto;
+// }
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   DECORACIONES
+========================================= */
+
+.login-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-decoration-left {
+  width: 280px;
+  height: 280px;
+
+  top: -150px;
+  left: -150px;
+
+  background: #e8f0ff;
+
+  border-radius: 50%;
+}
+
+.login-decoration-right {
+  width: 180px;
+  height: 180px;
+
+  top: -100px;
+  right: -100px;
+
+  border: 35px solid #f1f5ff;
+  border-radius: 50%;
+}
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.login-container {
+  width: 100%;
+  max-width: 520px;
+
+  margin: 0 auto;
+
+  padding: 40px 25px 130px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.empresa-logo {
+  width: 120px;
+  max-width: 35vw;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   BIENVENIDA
+========================================= */
+
+.welcome-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-container h1 {
+  margin: 0;
+
+  font-size: 32px;
+  font-weight: 700;
+
+  color: #172b4d;
+}
+
+.welcome-container p {
+  margin: 8px 0 0;
+
+  font-size: 16px;
+  color: #64748b;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.login-card {
+  margin: 0;
+
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 35px rgba(30, 64, 175, 0.10),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  border: 1px solid #f0f3f8;
+
+  overflow: hidden;
+}
+
+.login-card ion-card-content {
+  padding: 32px 28px 35px;
+}
+
+/* =========================================
+   ICONO LOGIN
+========================================= */
+
+.login-icon {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #edf4ff;
+
+  border-radius: 50%;
+}
+
+.login-icon ion-icon {
+  font-size: 38px;
+  color: #2563eb;
+}
+
+/* =========================================
+   TITULO
+========================================= */
+
+.login-title {
+  text-align: center;
+
+  margin-bottom: 28px;
+}
+
+.login-title h2 {
+  margin: 0;
+
+  color: #172b4d;
+
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.login-title p {
+  margin: 8px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+/* =========================================
+   INPUT RUC
+========================================= */
+
+.login-form {
+  width: 100%;
+}
+
+.ruc-item {
+  --background: #ffffff;
+  --border-color: #d8dee9;
+
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+
+  border: 1px solid #d8dee9;
+
+  border-radius: 14px;
+
+  margin-bottom: 22px;
+
+  min-height: 64px;
+
+  transition: all 0.2s ease;
+}
+
+/* Cuando el input está enfocado */
+.ruc-item:focus-within {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.input-icon {
+  color: #2563eb;
+
+  font-size: 23px;
+
+  margin-right: 8px;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.ruc-item ion-input {
+  --color: #172b4d;
+  --placeholder-color: #94a3b8;
+
+  font-size: 17px;
+}
+
+/* =========================================
+   BOTON
+========================================= */
+
+.login-button {
+  --background: #2563eb;
+  --background-hover: #1d4ed8;
+
+  --border-radius: 15px;
+
+  height: 55px;
+
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+
+  box-shadow:
+    0 6px 15px rgba(37, 99, 235, 0.25);
+}
+
+.login-button ion-icon {
+  font-size: 20px;
+}
+
+/* =========================================
+   CARACTERISTICAS
+========================================= */
+
+.security-features {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 35px;
+
+  width: 100%;
+}
+
+.security-item {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.security-item ion-icon {
+  font-size: 27px;
+
+  color: #2563eb;
+}
+
+.security-separator {
+  width: 1px;
+  height: 35px;
+
+  background: #e2e8f0;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.login-footer {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 100px;
+
+  background: #2563eb;
+
+  z-index: 1;
+}
+
+/* Curva superior */
+
+.footer-wave {
+  position: absolute;
+
+  top: -35px;
+  left: -5%;
+
+  width: 110%;
+  height: 70px;
+
+  background: #2563eb;
+
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Contenido */
+
+.footer-content {
+  position: absolute;
+
+  bottom: 15px;
+
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  color: white;
+
+  font-size: 12px;
+}
+
+.footer-content strong {
+  font-size: 14px;
+
+  margin-bottom: 3px;
+}
+
+.footer-content span {
+  opacity: 0.9;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-height: 700px) {
+
+  .login-container {
+    padding-top: 20px;
+    padding-bottom: 110px;
+  }
+
+  .empresa-logo {
+    width: 90px;
+  }
+
+  .welcome-container {
+    margin-bottom: 20px;
+  }
+
+  .welcome-container h1 {
+    font-size: 27px;
+  }
+
+  .login-card ion-card-content {
+    padding: 22px;
+  }
+
+  .login-icon {
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 12px;
+  }
+
+  .login-icon ion-icon {
+    font-size: 30px;
+  }
+
+  .security-features {
+    margin-top: 20px;
+  }
+}
+
+/* =========================================
+   PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 360px) {
+
+  .login-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-card ion-card-content {
+    padding: 22px 18px 25px;
+  }
+
+  .welcome-container h1 {
+    font-size: 27px;
+  }
+
+  .security-item {
+    font-size: 11px;
+  }
+}

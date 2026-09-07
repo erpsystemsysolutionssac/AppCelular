@@ -26,7 +26,7 @@ export class ToolsService {
     private appRef: ApplicationRef,
     private injector: Injector,
     private resolver: ComponentFactoryResolver
-  ) {}
+  ) { }
 
   async mostrarAlerta(msg: string, icono = 'error', duracion: number = 2000) {
     let icon = '';
@@ -241,11 +241,11 @@ export class ToolsService {
   }
 
   convertirFechaDate(fechaString: string, separador: string): Date {
-    const partes = fechaString.split(separador); 
-    const dia = parseInt(partes[0], 10); 
+    const partes = fechaString.split(separador);
+    const dia = parseInt(partes[0], 10);
     const mes = parseInt(partes[1], 10) - 1;
-    const anio = parseInt(partes[2], 10); 
-  
+    const anio = parseInt(partes[2], 10);
+
     return new Date(anio, mes, dia);
   }
 
@@ -255,16 +255,16 @@ export class ToolsService {
     return this.parsearMysqlDate(nuevaFecha);
   }
 
-  parsearIso(fecha: string,hora:boolean=true) {
+  parsearIso(fecha: string, hora: boolean = true) {
     let fecha1 = fecha.split('T');
     let fecha2 = fecha1[1].split('-');
     if (fecha2.length > 1) {
       fecha2.splice(1, 1);
     }
     if (!hora) {
-      let hora0:string[] = fecha2[0].split(':')
-      for (let index = 0; index < hora0.length; index++) hora0[index] ='00'
-      fecha2[0]=hora0.join(':')
+      let hora0: string[] = fecha2[0].split(':')
+      for (let index = 0; index < hora0.length; index++) hora0[index] = '00'
+      fecha2[0] = hora0.join(':')
     }
     let fecha3 = fecha1[0] + ' ' + fecha2[0];
     return fecha3;
@@ -286,16 +286,16 @@ export class ToolsService {
     return Math.round(num) / multiplicator;
   }
 
-  obtenerUrl(type: string){
+  obtenerUrl(type: string) {
     let datos = localStorage.getItem('rucEmpresa');
-   
+
     let isruc = rucSystemsMype.includes(datos);
     let isrucSoft = rucSystemsSoft.includes(datos);
-    
+
     if (isruc) {
       switch (type) {
         case 'url':
-          return environment.erpSystemsMype.url; 
+          return environment.erpSystemsMype.url;
         case 'urlApi':
           return environment.erpSystemsMype.urlApi;
         case 'urlImagenes':
@@ -303,11 +303,11 @@ export class ToolsService {
         case 'urlArchivos':
           return environment.erpSystemsMype.urlArchivos;
       }
-      
+
     } else if (isrucSoft) {
       switch (type) {
         case 'url':
-          return environment.erpSystemsSoft.url; 
+          return environment.erpSystemsSoft.url;
         case 'urlApi':
           return environment.erpSystemsSoft.urlApi;
         case 'urlImagenes':
@@ -315,11 +315,11 @@ export class ToolsService {
         case 'urlArchivos':
           return environment.erpSystemsSoft.urlArchivos;
       }
-      
+
     } else {
       switch (type) {
         case 'url':
-          return environment.erpSolutions.url; 
+          return environment.erpSolutions.url;
         case 'urlApi':
           return environment.erpSolutions.urlApi;
         case 'urlImagenes':

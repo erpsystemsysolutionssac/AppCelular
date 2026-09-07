@@ -50,7 +50,7 @@
           </div>
         
           <div class="d-flex mt-2 ">
-            <ion-card-subtitle class="mt-0 text-black ">P. Unit.: {{articulo.moneda}} {{ articulo.Importe/articulo.Cantidad | number: '1.0-2'}}</ion-card-subtitle>
+            <ion-card-subtitle class="mt-0 text-black ">P. Unit.: {{articulo.moneda}} {{ articulo.Importe!/articulo.Cantidad | number: '1.0-2'}}</ion-card-subtitle>
           </div>
 
           <div class="d-flex mt-2 ">
@@ -72,11 +72,11 @@
             </div>
           </div>
         </div>
-        <div class="col-auto d-flex  border color-border px-2 py-0 mx-1 mt-auto textos">
-          <ion-button type="button"  size="small" class="custom-button iconos m-auto" (click)="restarCantidad(articulo)" >
+        <div class="col-auto d-flex border color-border px-2 py-0 mx-1 mt-auto textos">
+          <ion-button type="button" size="small" class="custom-button iconos m-auto" (click)="restarCantidad(articulo)" >
             <ion-icon name="remove-outline"></ion-icon>
           </ion-button>
-          <ion-input type="number" inputmode="numeric" [(ngModel)]="articulo.Cantidad" class="custom-input text-dark" [id]="i" (ionChange)="valorInput(articulo)" style="width: 30px; "></ion-input>
+          <ion-input type="number" inputmode="numeric" [(ngModel)]="articulo.Cantidad" class="custom-input text-dark" [id]="i" (keyup)="valorInput(articulo)" style="width: 30px; "></ion-input>
           <ion-button type="button"  size="small" class="custom-button iconos m-auto" (click)="sumarCantidad(articulo)">
             <ion-icon name="add-outline"></ion-icon>
           </ion-button>
@@ -109,27 +109,47 @@
         <ion-list class="py-0">
             
           <ion-item class="custom-item h-auto">
-            <ion-label position="stacked" class="selects-grande">Dirección alternativa</ion-label>
 
+            <ion-input label="Dirección alternativa" labelPlacement="floating" placeholder="Dirección alternativa" formControlName="direcciones" (keyup)="modificarDireccion()" (dblclick)="eventoAbrirModal($event)"></ion-input>
+
+            <!-- <ion-label position="stacked" class="selects-grande">Dirección alternativa</ion-label>
             <ion-input  (keyup)="modificarDireccion()" placeholder="Dirección alternativa"  formControlName="direcciones" (dblclick)="eventoAbrirModal($event)" aria-label="Direccion alternativa" >
-
-            </ion-input>
+            </ion-input> -->
 
           </ion-item>
 
 
           <ion-item class="custom-item h-auto">
-            <ion-label position="stacked" class="selects-grande">Agencia de Transporte</ion-label>
-            <ion-select placeholder="Seleccione" interface="action-sheet"  formControlName="agencias" label="Agencia">
+            <ion-select label="Agencia de Transporte" label-placement="floating" interface="action-sheet" formControlName="agencias">
               <ion-select-option *ngFor="let agen of carritoService.arrAgencias" [value]="agen.codigo" >{{agen.nombre}} </ion-select-option>
             </ion-select>
+
+            <ion-button slot="end" fill="clear" style="margin-left: 5px;" (click)="openModalAgencia()">
+              <ion-icon name="search-outline"></ion-icon>
+            </ion-button>
+
+            <ion-modal [isOpen]="modalOpenAgencia"  #modalAgencia (didDismiss)="agenciaSeleccionada($event)">
+              <ng-template>
+                <app-modal-lista
+                  [titulo]="'Agencia de Transporte'"
+                  [lista]="carritoService.arrAgencias"
+                  [campoCodigo]="'codigo'"
+                  [campoNombre]="'nombre'"
+                  [valorSeleccionado]="pedidoForm.get('agencias')?.value">
+                </app-modal-lista>
+              </ng-template>
+            </ion-modal>
           </ion-item>
           
           <ion-item class="custom-item h-auto">
-            <ion-label position="stacked" class="selects-grande">Tipo Documento</ion-label>
+            <ion-select label="Tipo Documento" label-placement="floating" interface="action-sheet" formControlName="tipoDocumento" (ionChange)="cambiarTalonar($event)">
+              <ion-select-option *ngFor="let docu of arrTipoDocu" [value]="docu.ctip_doc" >{{docu.cnom_doc}} </ion-select-option>
+            </ion-select>
+
+            <!-- <ion-label position="stacked" class="selects-grande">Tipo Documento</ion-label>
             <ion-select placeholder="Seleccione" interface="action-sheet" formControlName="tipoDocumento" (ionChange)="cambiarTalonar($event)" label="Tipo Documento">
               <ion-select-option [value]="docu.ctip_doc" *ngFor="let docu of arrTipoDocu">{{docu.cnom_doc}} </ion-select-option>
-            </ion-select>
+            </ion-select> -->
           </ion-item>
           <!-- <ion-item class="custom-item h-auto">
             <ion-label position="stacked" class="fs-3">Serie</ion-label>
@@ -138,15 +158,19 @@
             </ion-select>
           </ion-item> -->
           <ion-item class="custom-item h-auto">
-            <ion-label position="stacked" class="selects-grande">Forma de Pago</ion-label>
+            <ion-select label="Forma de Pago" label-placement="floating" interface="action-sheet" formControlName="formaPago" (ionChange)="formaPagoChange($event)">
+              <ion-select-option *ngFor="let forma of carritoService.arrFormasPago" [value]="forma.ccod_forpago" >{{forma.cnom_forpago}} </ion-select-option>
+            </ion-select>
+
+            <!-- <ion-label position="stacked" class="selects-grande">Forma de Pago</ion-label>
             <ion-select placeholder="Seleccione" interface="action-sheet" formControlName="formaPago" class="custom-select" label="Forma Pago"
               (ionChange)="formaPagoChange($event)">
               <ion-select-option [value]="forma.ccod_forpago" *ngFor="let forma of carritoService.arrFormasPago" >{{forma.cnom_forpago}} </ion-select-option>
-            </ion-select>
+            </ion-select> -->
           </ion-item>
           <ion-item class="custom-item h-auto">
             <ion-label position="stacked" class="selects-grande mb-2">Fecha de Entrega</ion-label>
-            <ion-datetime-button datetime="datetime" class="textos"></ion-datetime-button>
+            <ion-datetime-button datetime="datetime" class="textos" style="padding-bottom: 5px;"></ion-datetime-button>
             <ion-modal [keepContentsMounted]="true" >
               <ng-template >
                 <ion-datetime #fecha locale="es-ES" id="datetime" color="tertiary" formControlName="fechaEntrega"  ></ion-datetime>
@@ -155,7 +179,7 @@
           </ion-item>
 
           <ion-item class="custom-item h-auto">
-            <ion-label position="stacked" class="selects-grande mb-2">Glosa</ion-label>
+            <ion-label position="stacked" class="selects-grande">Glosa</ion-label>
             <ion-textarea  formControlName="glosa" aria-label="Glosa"></ion-textarea>
           </ion-item>
 
@@ -209,3 +233,4 @@
     </ion-buttons>
   </ion-toolbar>
 </ion-footer>
+

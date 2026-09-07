@@ -29,7 +29,7 @@ export class CarritoService {
   public arrDirecciones: Direcciones[] = []
   public arrAgencias: Agencias[] = []
   public codVendedor: any
-  public tipoCambioVenta: number
+  public tipoCambioVenta!: number
   public masIgv: string = 'N';
 
   public documentoPendienteSeleccionado: any;
@@ -46,8 +46,8 @@ export class CarritoService {
     private calculosService: CalculosService
   ) {
     console.log('CarritoService: ', this.loginService.getModulo())
-    let dataCarrito = localStorage.getItem('arrCarrito_' + this.loginService.getModulo());
-    let dataCliente = localStorage.getItem('objCliente_' + this.loginService.getModulo());
+    let dataCarrito: any = localStorage.getItem('arrCarrito_' + this.loginService.getModulo());
+    let dataCliente: any = localStorage.getItem('objCliente_' + this.loginService.getModulo());
 
     this.arrayCarrito = []
 

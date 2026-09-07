@@ -16,8 +16,8 @@ import { ModalImagenesClienteComponent } from '../modal-imagenes-cliente/modal-i
   styleUrls: ['./lista-clientes.component.scss'],
 })
 export class ListaClientesComponent implements OnInit {
-  public formulario: FormGroup;
-  public direccionForm: FormGroup;
+  public formulario!: FormGroup;
+  public direccionForm!: FormGroup;
 
   public clientes: Cliente[] = [];
   private texto: string = '';
@@ -82,7 +82,7 @@ export class ListaClientesComponent implements OnInit {
   listarClientes() {
     return new Promise(async (resolve, reject) => {
       this.clienteService.listarClientes(this.limite, this.inicio, this.filtro, this.texto)
-        .then((resp) => {
+        .then((resp: any) => {
           if (resp.length < this.ionInfi) {
             this.scrollear = false
           }
@@ -99,7 +99,7 @@ export class ListaClientesComponent implements OnInit {
     })
   }
 
-  async refresherClientes(event) {
+  async refresherClientes(event: any) {
     this.clientes = []
     this.limite = environment.limiteArticulos
     this.inicio = 0
@@ -158,14 +158,14 @@ export class ListaClientesComponent implements OnInit {
     this.clienteSeleccionado = cliente.ccod_cliente;
 
     await this.clienteService.clienteDireccionesAlternativas(cliente.ccod_cliente)
-      .then((resp) => {
+      .then((resp: any) => {
         this.arrDirecciones = resp;
       }).catch((err => {
         console.log(err);
       }))
 
     await this.clienteService.listaUbigeo()
-      .then((resp) => {
+      .then((resp: any) => {
         this.arrUbigeos = resp;
       }).catch((err => {
         console.log(err);
@@ -236,7 +236,7 @@ export class ListaClientesComponent implements OnInit {
         this.cerrarFormDireccion();
 
         await this.clienteService.clienteDireccionesAlternativas(this.clienteSeleccionado)
-          .then((resp) => {
+          .then((resp: any) => {
             this.arrDirecciones = resp;
           }).catch((err => {
             console.log(err);
@@ -253,7 +253,7 @@ export class ListaClientesComponent implements OnInit {
     })
   }
 
-  changeEstadoDirrecion(dato) {
+  changeEstadoDirrecion(dato: any) {
    
     if (dato.direccion) {
       let fromDireccion = dato.direccion

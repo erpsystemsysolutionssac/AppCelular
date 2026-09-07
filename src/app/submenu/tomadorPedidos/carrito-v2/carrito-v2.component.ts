@@ -22,8 +22,8 @@ import { ModalPromocionesComponent } from '../../components/modal-promociones/mo
 })
 export class CarritoV2Component implements OnInit {
 
-  @ViewChildren("listaCantidadCarrito", { read: ElementRef }) private listaCantidadCarrito: QueryList<ElementRef>;
-  @ViewChild('fecha', { read: ElementRef }) fecha: ElementRef<HTMLElement>;
+  @ViewChildren("listaCantidadCarrito", { read: ElementRef }) private listaCantidadCarrito!: QueryList<ElementRef>;
+  @ViewChild('fecha', { read: ElementRef }) fecha!: ElementRef<HTMLElement>;
 
   public arrayCarrito: DetalleVenta[] = []
 
@@ -35,16 +35,18 @@ export class CarritoV2Component implements OnInit {
   public arrTalonar: any[] = []
   public objVendedor: Vendedor = {}
 
-  public pedidoForm: FormGroup
-  public tipoCambio: number
+  public pedidoForm!: FormGroup
+  public tipoCambio!: number
 
-  private ip: string
+  private ip!: string
   private objFormaPago: FormaPago = {}
   public isSelecArticulo: boolean = false;
 
   private edicionCampo: boolean = false;
 
-  public websocket;
+  public modalOpenAgencia: boolean = false;
+
+  public websocket!: any;
 
   constructor(
     private clienteService: clienteService,
@@ -60,7 +62,7 @@ export class CarritoV2Component implements OnInit {
     private modalCtrl: ModalController,
   ) {
 
-   }
+  }
 
   ngOnInit() {
 
@@ -76,19 +78,20 @@ export class CarritoV2Component implements OnInit {
     this.arrayCarrito = this.carritoService.arrayCarrito;
     this.arrfiltroListaPrecio = this.carritoService.arrfiltroListaPrecio
     this.objCliente = this.carritoService.objCliente
-    
+
     this.objVendedor = this.loginService.objVendedor
     this.listarTipoDocuYTalo();
   }
 
   get clienteExiste() {
-    
+
     if (Object.keys(this.objCliente).length == 0) {
       return false
     } else {
       if (!this.edicionCampo) {
         this.pedidoForm.patchValue({
           direcciones: this.objCliente.cdireccion,
+          agencias: this.objCliente.ccod_agencia_trasporte,
         })
       }
       return true
@@ -120,7 +123,7 @@ export class CarritoV2Component implements OnInit {
   }
 
   formaPagoChange(e: any) {
-    let fopa = this.carritoService.arrFormasPago
+    let fopa: any = this.carritoService.arrFormasPago
       .find((forma) => {
         return forma.ccod_forpago == e.detail.value
       })
@@ -153,19 +156,31 @@ export class CarritoV2Component implements OnInit {
   }
 
   restarCantidad(detalleVenta: DetalleVenta) {
-    if(detalleVenta.Cantidad > 0){
+    if (detalleVenta.Cantidad > 0) {
       detalleVenta.Cantidad -= 1;
     }
     this.carritoService.calcularDetalleVenta();
   }
 
   valorInput(detalleVenta: DetalleVenta) {
+    console.log(detalleVenta)
     if (isNaN(detalleVenta.Cantidad) || detalleVenta.Cantidad <= 0) {
       detalleVenta.Cantidad = 1;
     }
 
     this.carritoService.calcularDetalleVenta();
   }
+
+  // valorInput(detalleVenta: DetalleVenta, event: any) {
+  // console.log(detalleVenta);
+  // console.log(event.detail.value);
+
+  // if (isNaN(detalleVenta.Cantidad) || detalleVenta.Cantidad <= 0) {
+  //   detalleVenta.Cantidad = 1;
+  // }
+
+//   this.carritoService.calcularDetalleVenta();
+// }
 
   valorPromocion(event: any, detalleVenta: DetalleVenta) {
     detalleVenta.check_bonificacion = (event.detail).checked;
@@ -206,8 +221,8 @@ export class CarritoV2Component implements OnInit {
               tipoDocumento: ''
             })
             this.productoService.refrescar()
-            localStorage.setItem('objCliente_'+this.loginService.getModulo(), JSON.stringify(this.objCliente));
-            localStorage.setItem('arrCarrito_'+this.loginService.getModulo(), JSON.stringify(this.arrayCarrito));
+            localStorage.setItem('objCliente_' + this.loginService.getModulo(), JSON.stringify(this.objCliente));
+            localStorage.setItem('arrCarrito_' + this.loginService.getModulo(), JSON.stringify(this.arrayCarrito));
           }
         })
     } else {
@@ -220,7 +235,7 @@ export class CarritoV2Component implements OnInit {
       this.pedidoForm.patchValue({
         formaPago: ''
       })
-      localStorage.setItem('objCliente_'+this.loginService.getModulo(), JSON.stringify(this.objCliente));
+      localStorage.setItem('objCliente_' + this.loginService.getModulo(), JSON.stringify(this.objCliente));
     }
 
   }
@@ -269,7 +284,7 @@ export class CarritoV2Component implements OnInit {
 
   }
 
-  datosPedidoCabecera(){
+  datosPedidoCabecera() {
     // console.log(this.pedidoForm.getRawValue())
     let dataFormulario = this.pedidoForm.getRawValue();
     return {
@@ -287,7 +302,7 @@ export class CarritoV2Component implements OnInit {
       fecha_entr: this.toolsService.parsearIso(dataFormulario.fechaEntrega),
       codigo_cliente: this.objCliente.ccod_cliente,
       nombre_cliente: this.objCliente.cnom_cliente,
-      ruc_cliente: this.objCliente.cnum_ruc.length == 0 ? this.objCliente.cnum_dni : this.objCliente.cnum_ruc,
+      ruc_cliente: this.objCliente.cnum_ruc!.length == 0 ? this.objCliente.cnum_dni : this.objCliente.cnum_ruc,
       forma_pago: dataFormulario.formaPago,
       vendedor_1: this.loginService.objVendedor.ccod_vendedor,
       vendedor_2: '00',
@@ -374,9 +389,9 @@ export class CarritoV2Component implements OnInit {
     }
   }
 
-  datosPedidoDetalle(){
-    let filas_detalle = []
-    this.carritoService.arrayCarrito.forEach((element) => {
+  datosPedidoDetalle() {
+    let filas_detalle: any = []
+    this.carritoService.arrayCarrito.forEach((element: any) => {
       filas_detalle.push({
         Codigo: element.Codigo,
         Nombre: element.Nombre,
@@ -433,7 +448,7 @@ export class CarritoV2Component implements OnInit {
     return JSON.stringify(filas_detalle);
   }
 
-  async eventoAbrirModal(event) {
+  async eventoAbrirModal(event: any) {
     this.edicionCampo = true;
 
     const modal = await this.modalCtrl.create({
@@ -457,14 +472,14 @@ export class CarritoV2Component implements OnInit {
     await modal.present();
   }
 
-  async mostrarModalPromociones(documento: any){
+  async mostrarModalPromociones(documento: any) {
     const modal = await this.modalCtrl.create({
       component: ModalPromocionesComponent,
       componentProps: {
-          documento: documento
+        documento: documento
       }
     });
-    
+
     await modal.present();
   }
 
@@ -472,4 +487,27 @@ export class CarritoV2Component implements OnInit {
     this.edicionCampo = true;
   }
 
+  openModalAgencia() {
+    this.modalOpenAgencia = true;
+  }
+
+  agenciaSeleccionada(event: any) {
+
+    this.modalOpenAgencia = false;
+    if (event.detail.role !== 'confirmar') {
+      return;
+    }
+
+    const agencia = event.detail.data;
+
+    if (!agencia) {
+      return;
+    }
+    this.objCliente.ccod_agencia_trasporte = agencia.codigo;
+    // this.pedidoForm.patchValue({
+    //   agencias: agencia.codigo
+    // });
+
+    console.log('Agencia seleccionada:', agencia);
+  }
 }

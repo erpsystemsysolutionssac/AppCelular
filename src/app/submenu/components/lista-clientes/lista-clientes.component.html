@@ -23,7 +23,8 @@
   </form>
 
   <cdk-virtual-scroll-viewport itemSize="10" class="ion-content-scroll-host ">
-    <ion-grid class="mt-2">
+
+    <!-- <ion-grid class="mt-2">
       <ion-row class="bg-gris mb-3 " *ngFor="let cliente of clientes;" (click)="agregarCarritoCliente(cliente)">
         <ion-col size="" class="p-3">
           <p class="text-danger my-0 titulos">
@@ -44,7 +45,7 @@
               --Sin Telefono--
             </p>
 
-          </div>
+          </div> -
           <div class="d-flex justify-content-between textos">
             <p class="my-0 w-auto">
               Credito S/:{{cliente.nlinea_credito_mn}}
@@ -76,8 +77,69 @@
           
         </ion-col>
       </ion-row>
-    </ion-grid>
+    </ion-grid> -->
 
+
+    <ion-grid class="mt-2">
+      <ion-row class="cliente-card" *ngFor="let cliente of clientes;" (click)="agregarCarritoCliente(cliente)">
+
+        <div class="cliente-info">
+
+          <div class="cliente-datos">
+
+            <div class="cliente-nombre">{{ cliente.cnom_cliente }}</div>
+            <div class="cliente-codigo">Código: {{ cliente.ccod_cliente }}</div>
+            <div *ngIf="cliente.cdireccion != ''" class="cliente-direccion">
+              {{ cliente.cdireccion }}
+            </div>
+
+            <div class="cliente-creditos">
+
+              <div class="credito-item">
+                <span class="credito-label">Crédito S/</span>
+                <strong class="credito-valor">S/ {{ cliente.nlinea_credito_mn }}</strong>
+              </div>
+
+              <div class="credito-separador"></div>
+
+              <div class="credito-item">
+                <span class="credito-label">Crédito $</span>
+                <strong class="credito-valor">$ {{ cliente.nlinea_credito_me }}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="cliente-acciones" *ngIf="!clienteService.clientesOn">
+
+          <ion-button type="button" class="accion accion-editar" fill="outline" [routerLink]="cliente.ccod_cliente">
+            <ion-icon name="create-outline"></ion-icon>
+            <span>Editar</span>
+          </ion-button>
+
+          <ion-button type="button" class="accion accion-direccion" fill="outline" (click)="$event.stopPropagation(); abrirDireccionesAlternativasModal(cliente)">
+            <ion-icon name="swap-horizontal-outline"></ion-icon>
+            <span>Direc. altern.</span>
+          </ion-button>
+
+          <ion-button type="button" class="accion accion-ubicacion" fill="outline" (click)="$event.stopPropagation(); abrirMapaModal(cliente.lat, cliente.lng)">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>Ubicación</span>
+          </ion-button>
+
+          <ion-button type="button" class="accion accion-imagen" fill="outline" (click)="$event.stopPropagation(); abrirImagenesModal(cliente)">
+            <ion-icon name="images-outline"></ion-icon>
+            <span>Imágenes</span>
+          </ion-button>
+
+        </div>
+
+        </ion-row>
+    </ion-grid>
+    
 
     <ion-infinite-scroll *ngIf="scrollear" (ionInfinite)="recargarClientes($event)">
       <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando">

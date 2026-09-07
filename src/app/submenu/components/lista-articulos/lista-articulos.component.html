@@ -11,7 +11,6 @@
         <ion-col size="" class="pt-1 px-1 col-bg">
           <ion-item class="input-col w-100">
             <ion-input placeholder="Buscar" formControlName="buscar" class="input-buscar"></ion-input>
-            <!-- CAMBIO PARA LUBRICANTES -->
             <ion-button slot="end" type="button" (click)="buscarArticulos(formulario)" class="btn-buscar p-0">
               <ion-icon slot="icon-only" name="search-outline"></ion-icon>
             </ion-button>
@@ -70,7 +69,210 @@
     (scroll)="onWindowScroll($event)">
 
     <ion-list class="mb-3">
-      <ion-card *ngFor="let articulo of listaArticulos; let j = index; " class="mb-4 ps-2 pe-4 pt-2 carta ">
+      <ng-container *ngIf="listaArticulos?.length > 0; else sinArticulos">
+        <ion-card *ngFor="let articulo of listaArticulos; let j = index" class="producto-card">
+
+          <div class="producto-titulo">
+            <div class="producto-nombre">{{ articulo.nombre }}</div>
+            <div class="producto-codigo">{{ articulo.codigo }}</div>
+          </div>
+
+          <div class="producto-contenido">
+
+            <div class="producto-imagen">
+              <ion-img
+                [src]="articulo.imagen_1 | imagen:'articulos'"
+                (click)="abrirImagenesModal(articulo)">
+              </ion-img>
+
+              <div class="stock">
+                <span>Stock:</span>
+                <strong>{{ articulo.Stock | number:'1.0-2' }}</strong>
+                <span>UND</span>
+              </div>
+            </div>
+
+            <div class="producto-opciones">
+
+              <div class="opcion-fila">
+                <span class="opcion-label">Cantidad</span>
+
+                <div class="cantidad-control">
+                  <ion-button type="button" fill="clear" (click)="restarCantidad(articulo)">
+                    <ion-icon name="remove-outline"></ion-icon>
+                  </ion-button>
+
+                  <ion-input type="number" inputmode="numeric" [(ngModel)]="articulo.cantidad" (keyup)="valorInput(articulo)" class="cantidad-input" [id]="articulo.codigo">
+                  </ion-input>
+
+                  <ion-button type="button" fill="clear" (click)="sumarCantidad(articulo)">
+                    <ion-icon name="add-outline"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
+
+              <div class="opcion-fila">
+                <span class="opcion-label descuento-label">
+                  <ng-container *ngIf="articulo.descuento_monto_porcentaje == 'P'">
+                    Dscto. 02 %
+                  </ng-container>
+                  <ng-container *ngIf="articulo.descuento_monto_porcentaje == 'M'">
+                    Dscto.
+                  </ng-container>
+                </span>
+
+                <div class="descuento-control">
+                  <ion-input [(ngModel)]="articulo.descuento" (keyup)="valorDescuento(articulo, 'desc02')" [disabled]="descuentoVendedor != 0" class="descuento-input">
+                  </ion-input>
+                  <span *ngIf="articulo.descuento_monto_porcentaje == 'P'">%</span>
+                </div>
+              </div>
+
+              <div class="opcion-fila descuento3-fila">
+                <ion-checkbox [checked]="articulo.check_descuento3" (ionChange)="activarDescuento3($event, articulo)" aria-label="Activar descuento 03">
+                </ion-checkbox>
+
+                <span class="opcion-label descuento-label">Dscto. 03 %</span>
+
+                <div class="descuento-control">
+                  <ion-input [(ngModel)]="articulo.descuento3" (keyup)="valorDescuento(articulo, 'desc03')" [disabled]="!articulo.check_descuento3" class="descuento-input">
+                  </ion-input>
+                  <span>%</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="producto-pie">
+
+            <div class="producto-acciones">
+
+              <button type="button" class="btn-promociones" (click)="mostrarModalPromociones(articulo)">
+                Promociones
+                <ion-icon name="eye-outline"></ion-icon>
+              </button>
+
+              <label class="bonificacion">
+                <ion-checkbox [checked]="articulo.check_bonificacion" (ionChange)="valorPromocion($event, articulo)" aria-label="Bonificación">
+                </ion-checkbox>
+                Bonificación
+              </label>
+
+            </div>
+
+            <div class="precio-titulo">
+              <span>Precio Lista:</span>
+
+              <select class="select-moneda" [(ngModel)]="articulo.moneda">
+                <option value="S/">S/</option>
+                <option value="$">$</option>
+              </select>
+            </div>
+
+            <div class="precios-lista">
+
+              <div class="precio-item" *ngFor="let lista of articulo.listaPrecios">
+
+                <div class="precio-unidad">
+                  {{ lista.unidad }}
+                </div>
+
+                <!-- <div class="precio-factor">
+                  ({{ lista.factor | number:'1.1-2' }})
+                </div> -->
+
+                <button type="button" class="btn-precio" (click)="agregarCarrito(articulo, lista)">
+
+                  <ng-container *ngIf="articulo.check_bonificacion; else precioNormal">
+                    <span class="precio-final">0.00</span>
+                  </ng-container>
+
+                  <ng-template #precioNormal>
+
+                    <ng-container *ngIf="tieneDescuento(articulo); else sinDescuento">
+                    <!-- <ng-container> -->
+
+                      <span class="precio-original">
+                        {{ lista.precioLista | number:'1.2-2' }}
+                      </span>
+
+                      <span class="precio-final">
+                        {{ lista.monto | number:'1.2-2' }}
+                      </span>
+
+                    </ng-container>
+
+                    <ng-template #sinDescuento>
+                      <span class="precio-final">
+                        {{ lista.monto | number:'1.2-2' }}
+                      </span>
+                    </ng-template>
+
+                  </ng-template>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <ion-modal #modal>
+            <ng-template>
+
+              <ion-header>
+                <ion-toolbar>
+                  <ion-buttons slot="start">
+                    <ion-button (click)="modal.dismiss()" color="danger">
+                      <ion-icon name="close-circle-outline"></ion-icon>
+                    </ion-button>
+                  </ion-buttons>
+
+                  <ion-title>Promociones</ion-title>
+                </ion-toolbar>
+              </ion-header>
+
+              <ion-content class="ion-padding">
+
+                <div class="modal_descuentos_titulos">
+                  <div>Producto</div>
+                  <div>Unid</div>
+                  <div>Min</div>
+                  <div>Max</div>
+                  <div>Dsc%</div>
+                </div>
+
+                <div
+                  class="modal_descuentos_body"
+                  *ngFor="let lista of articulo.listaDescuentos">
+
+                  <div>{{ articulo.nombre }}</div>
+                  <div class="text-center">{{ lista.unidad }}</div>
+                  <div class="text-end">{{ lista.minimo | number:'1.2-2' }}</div>
+                  <div class="text-end">{{ lista.maximo | number:'1.2-2' }}</div>
+                  <div class="text-end">{{ lista.descuento | number:'1.2-2' }}</div>
+
+                </div>
+
+              </ion-content>
+
+            </ng-template>
+          </ion-modal>
+
+        </ion-card>
+      </ng-container>
+
+       <ng-template #sinArticulos>
+        <div class="sin-articulos">
+          <ion-icon name="search-outline"></ion-icon>
+          <h3>No encontramos productos</h3>
+          <p>Intenta buscar con otro nombre, código o descripción.</p>
+        </div>
+      </ng-template>
+
+      <!-- <ion-card *ngFor="let articulo of listaArticulos; let j = index; " class="mb-4 ps-2 pe-4 pt-2 carta ">
         <div class="row" style="margin-bottom: -6px;">
           <div class="col">
             <p class="mb-0 px-0 fw-bolder text-dark titulos">{{articulo.nombre}}</p>
@@ -121,7 +323,7 @@
                     </ion-button>
 
                     <ion-input type="number" inputmode="numeric" [(ngModel)]="articulo.cantidad" class="custom-input text-dark textos-pequeño" [id]="articulo.codigo"
-                      (ionChange)="valorInput(articulo)" style="width: 30px; "></ion-input>
+                      (keyup)="valorInput(articulo)" style="width: 30px; "></ion-input>
                       
                     <ion-button type="button" (click)="sumarCantidad(articulo)" size="small"class="custom-button iconos-pequeño">
                       <ion-icon name="add-outline"></ion-icon>
@@ -176,8 +378,8 @@
               <div class="col-auto color-azul pe-0">Stock:</div>
               <div class="col-auto color-azul pe-1">
                 <select class="form-select  moneda border-0 color-azul " [value]="articulo.cunidad">
-                  <option *ngFor="let lista of articulo.listaPrecios  " [value]="articulo.cunidad">
-                    {{articulo.Stock/lista.factor| number: '1.0-2'}} {{lista.unidad}}
+                  <option *ngFor="let lista of articulo.listaPrecios" [value]="articulo.cunidad">
+                    {{ articulo.Stock / lista.factor | number: '1.0-2'}} {{lista.unidad}}
                   </option>
                 </select>
               </div>
@@ -258,7 +460,8 @@
 
           </div>
         </div>
-      </ion-card>
+      </ion-card> -->
+
     </ion-list>
 
     <ion-infinite-scroll *ngIf="estadoRecargar" (ionInfinite)="recargarArticulos($event)">

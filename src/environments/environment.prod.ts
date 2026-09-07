@@ -11,8 +11,8 @@ export const environment = {
     // urlImagenes : 'http://localhost:5000/erp',
     // urlArchivos : 'http://localhost:5000/movil',
 
-    url :'https://erp-solutionsperu.com/movil',
-    urlApi :'https://erp-solutionsperu.com',
+    url :'https://erp-systemssoft.com/movil',
+    urlApi :'https://erp-systemssoft.com',
     urlImagenes : 'https://erp-solutionsperu.com/erp',
     urlArchivos : 'https://erp-solutionsperu.com/movil',
   },
@@ -43,28 +43,11 @@ export const environment = {
 };
 
 export const rucSystemsMype = [
-  '20601877717',
-  '20485988468',
-  '20501625672',
-  '20602123112',
-  '20515125290',
-  '20511093172',
-  '20605405526',
-  '20538335861',
-  '20508280000',
-  '20600059794',
-  '20565333209',
-  '20609942941',
-  '20419665992',
-  '20600740955',
-  '20139501994',
-  '20615283330',
+
 ]
 
 export const rucSystemsSoft = [
-  '20603602723', //TEEN LIFE SAC.	
-  '20606477288', //Hardman
-  '20516292998', //JAfines
+
 ]
 /*
  * For easier debugging in development mode, you can import the following file

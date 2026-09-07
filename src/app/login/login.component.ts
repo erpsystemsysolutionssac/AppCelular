@@ -9,6 +9,7 @@ import { AppComponent } from '../app.component';
 import { ToolsService } from '../service/tools.service';
 import { GlobalService } from '../service/global.service';
 import { NotificationsPushService } from '../service/notifications-push.service';
+import { ListaEmpresa } from '../interfaces/otros';
 
 @Component({
   selector: 'app-login',
@@ -17,18 +18,19 @@ import { NotificationsPushService } from '../service/notifications-push.service'
 })
 export class LoginComponent implements OnInit {
 
-  @ViewChild('rucInicio', { read: ElementRef }) rucInicio: ElementRef;
+  @ViewChild('rucInicio', { read: ElementRef })
+  rucInicio!: ElementRef;
 
   public borderTable = 'border border-light'
   public rucInicioValido = false;
   public datosRuc: any = {}
-  public listaEmpresa: any[]
-  public listaPtoVenta: any[]
-  public listaUndNegocio: any[]
-  public listaCtroCostos: any[]
-  public empresaDefault: string
+  public listaEmpresa!: ListaEmpresa[]
+  public listaPtoVenta!: any[]
+  public listaUndNegocio!: any[]
+  public listaCtroCostos!: any[]
+  public empresaDefault!: string
   public submited = false;
-  loginForm: FormGroup;
+  loginForm!: FormGroup;
 
 
   cencosAlertOptions = {
@@ -67,11 +69,11 @@ export class LoginComponent implements OnInit {
 
 
   get usuario() {
-    return this.loginForm.get('usuario');
+    return this.loginForm.get('usuario')!;
   }
 
   get password() {
-    return this.loginForm.get('password');
+    return this.loginForm.get('password')!;
   }
 
   async verificarRuc() {
@@ -133,6 +135,7 @@ export class LoginComponent implements OnInit {
 
         this.notificationsPushService.init(dataUsuario);
         this.loginService.datosUsu = dataUsuario;
+        console.log(resp[1])
         this.loginService.datosUsu.permisos = resp[1]
         await this.loginService.obtenerVendedor()
         this.loginService.asingarVariables()

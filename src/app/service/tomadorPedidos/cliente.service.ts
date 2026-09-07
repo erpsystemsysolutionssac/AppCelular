@@ -103,7 +103,7 @@ export class ClienteService {
   }
 
   obtenerCliente(ccod_cliente: string) {
-    return this.http.post<Cliente[]>(this.ruta + '/obtener_cliente', { ccod_empresa: this.loginsService.codigo_empresa, ccod_cliente }).toPromise()
+    return this.http.post<Cliente[]>(this.rutaApi + '/clientes/app/v1/obtener_cliente', { ccod_empresa: this.loginsService.codigo_empresa, ccod_cliente }).toPromise()
   }
 
   editarCliente(cliente: Cliente) {

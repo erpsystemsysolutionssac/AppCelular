@@ -1,4 +1,4 @@
-<ion-header *ngIf="this.loginService.logeado" >
+<!-- <ion-header *ngIf="this.loginService.logeado" >
  
    <ion-toolbar>
 
@@ -16,4 +16,42 @@
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
+</ion-header> -->
+
+<ion-header *ngIf="loginService.logeado" class="app-header">
+
+  <ion-toolbar>
+
+    <!-- LOGO -->
+    <ion-buttons slot="start">
+      <ion-button
+        class="logo-button"
+        (click)="irInicio()">
+
+        <img
+          src="../../../assets/icon_erpsystems.png"
+          class="icono-erp"
+          alt="ERP Systems">
+
+      </ion-button>
+    </ion-buttons>
+
+
+    <!-- CERRAR SESIÓN -->
+    <ion-buttons slot="end">
+
+      <ion-button
+        class="logout-button"
+        (click)="cerrarSesion()">
+
+        <ion-icon name="log-out-outline"></ion-icon>
+
+        <span>Cerrar sesión</span>
+
+      </ion-button>
+
+    </ion-buttons>
+
+  </ion-toolbar>
+
 </ion-header>
