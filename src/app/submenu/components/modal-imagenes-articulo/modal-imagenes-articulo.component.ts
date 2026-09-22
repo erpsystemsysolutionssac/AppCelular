@@ -29,14 +29,14 @@ export class ModalImagenesArticuloComponent implements OnInit {
 
   sliederArr: any[] = [];
   imagenCambiar: any;
-  imagenNombre: string;
+  imagenNombre!: string;
 
   public imgCropear: any;
   public cropperLoading: boolean = true;
   private codigoArticulo: string = '';
   private actulizarListaArticulos: boolean = false;
 
-  @Input() data: Articulo;
+  @Input() data!: Articulo;
 
   constructor(
     private modalCtrl: ModalController,
@@ -45,21 +45,39 @@ export class ModalImagenesArticuloComponent implements OnInit {
     private productoService: ProductoService
   ) { }
 
-  @ViewChild('cropperModal') cropperModal: IonModal;
-  @ViewChild('cropper') cropper: ImageCropperComponent;
+  @ViewChild('cropperModal') cropperModal!: IonModal;
+  @ViewChild('cropper') cropper!: ImageCropperComponent;
 
   ngOnInit() {
-    console.log(this.data);
-    this.codigoArticulo = this.data.codigo;
-    let ind = 1
-    for (let [key, value] of Object.entries(this.data)) {
-      if (key.includes('imagen')) {
 
-        if (value == null) value = ''
-        this.sliederArr.push({ nro: ind, src: value, change: false, blob: null, name: '', borrar: false, namePrev: value })
-        ind++
-      }
+    this.codigoArticulo = this.data.codigo;
+
+    let ind = 1;
+
+    for (const imagen of this.data.listaImagenes || []) {
+      const value = imagen.nombre_imagen || '';
+
+      this.sliederArr.push({
+        nro: ind++,
+        src: value,
+        change: false,
+        blob: null,
+        name: imagen.nombre_imagen || '',
+        borrar: false,
+        namePrev: value,
+        id: imagen.id
+      });
     }
+
+    // let ind = 1
+    // for (let [key, value] of Object.entries(this.data)) {
+    //   if (key.includes('imagen')) {
+
+    //     if (value == null) value = ''
+    //     this.sliederArr.push({ nro: ind, src: value, change: false, blob: null, name: '', borrar: false, namePrev: value })
+    //     ind++
+    //   }
+    // }
   }
 
   cerrarImagenesModal() {
@@ -71,7 +89,7 @@ export class ModalImagenesArticuloComponent implements OnInit {
     if (this.imagenCambiar.src == '') {
       return
     }
-    let borrar: boolean;
+    let borrar!: boolean;
     await this.toolsService.confirmarAlerta('Se borrara la imagen', 'warning').then((resp) => {
       borrar = resp
     })
@@ -120,6 +138,7 @@ export class ModalImagenesArticuloComponent implements OnInit {
       return img.nro == swiper.activeIndex + 1
     })
   }
+
   onSlideChange([swiper]) {
     this.imagenCambiar = this.sliederArr.find((img) => {
       return img.nro == swiper.activeIndex + 1
@@ -144,7 +163,18 @@ export class ModalImagenesArticuloComponent implements OnInit {
     this.imagenCambiar.blob = blob
     this.imagenCambiar.borrar = false
 
-    this.imgCropear = ''
+    if (this.imagenCambiar.nueva) {
+      this.sliederArr.push({
+        src: this.imagenCambiar.src,
+        name: this.imagenCambiar.name,
+        nueva: true,
+        change: true,
+        blob
+      });
+    }
+
+    this.imgCropear = '';
+    await this.cropperModal.dismiss();
   }
 
   async cancel() {
@@ -153,11 +183,50 @@ export class ModalImagenesArticuloComponent implements OnInit {
     await this.cropperModal.dismiss();
   }
 
+  async agregarImagen() {
+    this.imagenCambiar = {
+      src: '',
+      name: '',
+      change: false,
+      borrar: false,
+      blob: null,
+      nueva: true
+    };
+
+    await this.abrirGaleria();
+  }
+
+  async modificarImagen() {
+    console.log(this.imagenCambiar);
+    if (!this.imagenCambiar) return;
+
+    this.imagenCambiar.nueva = false;
+
+    await this.abrirGaleria();
+  }
+
+  async abrirGaleria() {
+    const image = await Camera.getPhoto({
+      quality: 25,
+      resultType: CameraResultType.Uri,
+      source: CameraSource.Prompt,
+      promptLabelPhoto: 'Escoger de la Galeria',
+      promptLabelPicture: 'Tomar Foto',
+      promptLabelHeader: 'Foto'
+    });
+
+    await this.cropperModal.present();
+
+    this.imagenNombre = new Date().getTime() + '.' + image.format;
+    this.imgCropear = image.webPath;
+    this.cropperLoading = true;
+  }
+
   async subirImagenes() {
 
     let cambiarImg: boolean = false
     let arrayImagenBody = { imgBase64: '', imgNombre: '', imgNombreAnterior: '', carpeta: 'articulos' };
-    let arrayArtImagenBody = { imgNombre: '', codigoArticulo: '', fecha: '', usuario: '', ordenImagen: '' };
+    let arrayArtImagenBody = { imgNombre: '', codigoArticulo: '', fecha: '', usuario: '', ordenImagen: '', id: '' };
 
     for (const imagen of this.sliederArr) {
       if (imagen.change) {
@@ -173,6 +242,7 @@ export class ModalImagenesArticuloComponent implements OnInit {
 
         arrayArtImagenBody.imgNombre = imagen.name;
         arrayArtImagenBody.ordenImagen = imagen.nro;
+        arrayArtImagenBody.id = imagen.id;
       }
     }
 
@@ -180,7 +250,7 @@ export class ModalImagenesArticuloComponent implements OnInit {
       arrayArtImagenBody.codigoArticulo = this.codigoArticulo;
       arrayArtImagenBody.fecha = this.toolsService.fechaYHora();
       // console.log(arrayImagenBody, arrayArtImagenBody);
-      
+
       const resp = await this.productoService.cambiarImagen(arrayImagenBody, this.toolsService.fechaYHora());
       if (!resp.status) {
         return resp;
@@ -202,42 +272,4 @@ export class ModalImagenesArticuloComponent implements OnInit {
     });
   }
 
-  subirImagenesAntiguo() {
-    const formImagenes: FormData = new FormData();
-    let arrBorrar: any[] = []
-    let cambiarImg: boolean = false
-    let arrOrden: any[] = []
-    let arrNombrePrev: any[] = []
-
-    for (const imagen of this.sliederArr) {
-      if (imagen.change) {
-        cambiarImg = true;
-
-        formImagenes.append('imagenes', imagen.blob, imagen.name);
-        arrNombrePrev.push(imagen.namePrev)
-        arrOrden.push(imagen.nro)
-      }
-
-      if (imagen.borrar) {
-        cambiarImg = true
-        arrBorrar.push({ name: imagen.name, ordenBor: imagen.nro, namePrev: imagen.namePrev })
-      }
-    }
-
-    if (arrOrden.length > 0) {
-      formImagenes.append('ordenSub', JSON.stringify(arrOrden));
-      formImagenes.append('namePrev', JSON.stringify(arrNombrePrev));
-    }
-
-    if (arrBorrar.length > 0) {
-      formImagenes.append('borrar', JSON.stringify(arrBorrar));
-    }
-    if (cambiarImg) {
-      formImagenes.append('ccod_articulo', this.codigoArticulo);
-      return this.productoService.cambiarImagen(formImagenes, this.toolsService.fechaYHora())
-    }
-    else {
-      return new Promise((resolve) => { resolve('todo ok') })
-    }
-  }
 }

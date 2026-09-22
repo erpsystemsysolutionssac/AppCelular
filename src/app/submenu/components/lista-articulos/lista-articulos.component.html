@@ -81,7 +81,7 @@
 
             <div class="producto-imagen">
               <ion-img
-                [src]="articulo.imagen_1 | imagen:'articulos'"
+                [src]="articulo?.listaImagenes?.[0]?.nombre_imagen | imagen:'articulos'"
                 (click)="abrirImagenesModal(articulo)">
               </ion-img>
 

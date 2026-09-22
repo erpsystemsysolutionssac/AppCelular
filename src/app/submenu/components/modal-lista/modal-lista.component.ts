@@ -50,8 +50,11 @@ export class ModalListaComponent implements OnInit {
 
   ngOnInit() {
     this.elementos = [...this.lista];
+
+    this.elementos.forEach((e: any) => {
+      e.descripcion = e.direccion
+    })
     this.elementosFiltrados = [...this.elementos];
-    console.log(this.lista)
 
     if (this.valorSeleccionado) {
       this.elementoSeleccionado = this.elementos.find(

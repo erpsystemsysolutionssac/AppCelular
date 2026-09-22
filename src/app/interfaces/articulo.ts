@@ -1,7 +1,7 @@
 export interface Articulo {
     descuento?:     number;
     cantidad?:     number;
-    codigo?:       string;
+    codigo:       string;
     imgOriginal?:  string;
     nombre?:       string;
     moneda?:       string;
@@ -14,10 +14,11 @@ export interface Articulo {
     listaPrecios?: ListaPrecio[];
     listaPreciosRango?: listaPreciosRango[];
     listaDescuentos?: listaDescuentos[];
-    imagen_1?:     string|null;
-    imagen_2?:     string|null;
-    imagen_3?:     string|null;
-    imagen_4?:     string|null;
+    listaImagenes: listaImagenes[];
+    // imagen_1?:     string|null;
+    // imagen_2?:     string|null;
+    // imagen_3?:     string|null;
+    // imagen_4?:     string|null;
     peso?:     number;
     descuentoPromo?:      number|undefined;
     descuento_maximo?:      number|undefined;
@@ -70,4 +71,14 @@ export interface listaDescuentos{
     minimo?:      number;
     maximo?:      number;
     descuento?:      number;
+}
+
+export interface listaImagenes {
+    id?:      string;
+    ccod_articulo?:      string;
+    nombre_imagen:      string;
+    ruta_imagen?:      string;
+    descripcion?:      string;
+    ccod_usuario?:      string;
+    creado_en?:      string;
 }

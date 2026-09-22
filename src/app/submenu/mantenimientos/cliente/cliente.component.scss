@@ -423,6 +423,10 @@
     --box-shadow: 0 3px 8px rgba(40, 117, 232, .25);
 }
 
+.footer-con-safe-area {
+  margin-bottom: calc(-1 * env(safe-area-inset-bottom));
+}
+
 
 /* =========================================================
    RESPONSIVE

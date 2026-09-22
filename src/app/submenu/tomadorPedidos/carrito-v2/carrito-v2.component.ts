@@ -43,6 +43,7 @@ export class CarritoV2Component implements OnInit {
   public isSelecArticulo: boolean = false;
 
   private edicionCampo: boolean = false;
+  private puntoLlegada: string = '';
 
   public modalOpenAgencia: boolean = false;
 
@@ -90,7 +91,7 @@ export class CarritoV2Component implements OnInit {
     } else {
       if (!this.edicionCampo) {
         this.pedidoForm.patchValue({
-          direcciones: this.objCliente.cdireccion,
+          direcciones: this.puntoLlegada == '' ? this.objCliente.cdireccion : this.puntoLlegada,
           agencias: this.objCliente.ccod_agencia_trasporte,
         })
       }
@@ -504,9 +505,7 @@ export class CarritoV2Component implements OnInit {
       return;
     }
     this.objCliente.ccod_agencia_trasporte = agencia.codigo;
-    // this.pedidoForm.patchValue({
-    //   agencias: agencia.codigo
-    // });
+    this.puntoLlegada = agencia.direccion;
 
     console.log('Agencia seleccionada:', agencia);
   }

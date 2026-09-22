@@ -67,7 +67,7 @@ export class ProductoService {
                 break;
         }
         console.log('codigo_empresa: '+ this.loginService.codigo_empresa, limite, inicio, punto_venta, texto, filtro, tipo, 'Lista Precio: '+ codLista,' codigo_usuario: '+ this.loginService.codigo_usuario)
-        return this.http.post<Articulo[]>(this.ruta + '/lista_articulo_detalle_v2',{ codigo_empresa: this.loginService.codigo_empresa, limite, inicio, punto_venta, texto, filtro, tipo, codLista, codigo_usuario: this.loginService.codigo_usuario }, this.customHeaders);
+        return this.http.post<Articulo[]>(this.ruta + '/lista_articulo_detalle_v3',{ codigo_empresa: this.loginService.codigo_empresa, limite, inicio, punto_venta, texto, filtro, tipo, codLista, codigo_usuario: this.loginService.codigo_usuario }, this.customHeaders);
     }
 
     listaBonificaciones(articulo: any, fecha: string){
@@ -82,17 +82,7 @@ export class ProductoService {
 
     actualizarImagen(arrayBody: any) {
         arrayBody = Object.assign({}, arrayBody, { codigoEmpresa: this.loginService.codigo_empresa })
-        return this.http.post<any>(this.ruta + '/actualizarImagen/' + this.globalService.calcularNumeroRandomUrl(), arrayBody).toPromise();
-    }
-
-    cambiarImagenAntiguo(imagen: FormData, fecha: string) {
-
-        imagen.append('ccod_empresa', this.loginService.codigo_empresa);
-        imagen.append('usuario', this.loginService.codigo_usuario);
-        imagen.append('fecha', fecha);
-        return this.http
-          .post<any>(this.ruta + '/cambiar_imagen', imagen)
-          .toPromise();
+        return this.http.post<any>(this.ruta + '/actualizarImagen_v1/' + this.globalService.calcularNumeroRandomUrl(), arrayBody).toPromise();
     }
 
     setListaPrecioCliente(listaPrecioCliente) {

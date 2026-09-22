@@ -358,7 +358,7 @@ export class ListaArticulosComponent implements OnInit {
     data.Desc3 = articulo.descuento3 || 0 //index.otroDesc || 0;
     data.Igv_Art = articulo.nigv;
     data.Peso = articulo.peso;
-    data.imagen_1 = articulo.imagen_1;
+    data.imagen_1 = articulo.listaImagenes[0].nombre_imagen;
     data.moneda = articulo.moneda;
     data.tipo_descuento = articulo.descuento_monto_porcentaje;
     data.check_bonificacion = articulo.check_bonificacion;
@@ -477,6 +477,7 @@ export class ListaArticulosComponent implements OnInit {
   }
 
   async abrirImagenesModal(articulo: Articulo) {
+
     const modal = await this.modalCtrl.create({
       component: ModalImagenesArticuloComponent,
       componentProps: {
