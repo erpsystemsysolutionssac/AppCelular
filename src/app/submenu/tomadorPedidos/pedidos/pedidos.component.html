@@ -1,4 +1,217 @@
-<ion-content scrollX="true">
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Cabecera -->
+  <div class="pedidos-header">
+    <div>
+      <h1>Pedidos</h1>
+      <p>Consulta y seguimiento de documentos</p>
+    </div>
+
+    <div class="cantidad-pedidos">
+      {{ arrPedidosC.length }} documentos
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <form [formGroup]="buscarForm"
+        class="filtros-pedidos"
+        (ngSubmit)="filtrarPedido()">
+
+    <ion-item class="buscador" lines="none"
+              *ngIf="!fechasOn">
+      <ion-icon name="search-outline" slot="start"></ion-icon>
+      <ion-input
+        placeholder="Buscar pedido o cliente..."
+        formControlName="buscar">
+      </ion-input>
+      <ion-button fill="clear" type="submit" slot="end">
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <div class="filtro-fechas" *ngIf="fechasOn">
+      <ion-button fill="clear" (click)="mostrarMdDel()" type="button">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        {{ fechaDel.value | date:'dd/MM/yy' }}
+      </ion-button>
+
+      <span>al</span>
+
+      <ion-button fill="clear" (click)="mostrarMdHasta()" type="button">
+        {{ fechaHasta.value | date:'dd/MM/yy' }}
+      </ion-button>
+
+      <ion-button class="btn-aplicar" (click)="filtrarPedido()" type="button">
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <ion-button class="btn-filtros" fill="outline"
+                (click)="cambiarFiltro()" type="button">
+      <ion-icon name="options-outline" slot="start"></ion-icon>
+      Filtros
+    </ion-button>
+
+    <ion-select #filtroSelect class="select-oculto"
+                (ionChange)="selectCambio()"
+                formControlName="filtro">
+      <ion-select-option value="NroPedido">Nro. Pedido</ion-select-option>
+      <ion-select-option value="Aprobado">Aprobado</ion-select-option>
+      <ion-select-option value="Atencion">Atención</ion-select-option>
+      <ion-select-option value="Cliente">Cliente</ion-select-option>
+      <ion-select-option value="Fecha">Rango Fechas</ion-select-option>
+    </ion-select>
+
+  </form>
+
+  <!-- Resumen de importes -->
+  <section class="resumen-pedidos">
+
+    <div class="resumen-titulo">
+      <span>Resumen de documentos</span>
+      <ion-icon name="calculator-outline"></ion-icon>
+    </div>
+
+    <div class="resumen-grid">
+
+      <div class="resumen-item">
+        <span>Base imponible</span>
+        <strong>
+          {{ monedaResumen }} {{ totalBase | number:'1.2-2' }}
+        </strong>
+      </div>
+
+      <div class="resumen-item">
+        <span>IGV</span>
+        <strong>
+          {{ monedaResumen }} {{ totalIgv | number:'1.2-2' }}
+        </strong>
+      </div>
+
+    </div>
+
+    <div class="resumen-total">
+      <div>
+        <span>Total de pedidos filtrados</span>
+        <strong>
+          {{ monedaResumen }} {{ totalPedidos | number:'1.2-2' }}
+        </strong>
+      </div>
+      <ion-icon name="wallet-outline"></ion-icon>
+    </div>
+
+  </section>
+
+  <!-- Listado -->
+  <div class="lista-pedidos">
+
+    <ion-card class="pedido-card"
+      *ngFor="let pedido of arrPedidosC; let i = index"
+      (click)="clickRow(i, pedido.cnum_doc)">
+
+      <div class="pedido-top">
+        <div class="pedido-identificador">
+          <span class="pedido-numero">{{ pedido.cnum_doc }}</span>
+          <span class="pedido-fecha">
+            Creado {{ pedido.dfecha_doc | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+
+        <div class="pedido-importe">
+          <strong>
+            {{ pedido.cmoneda }}
+            {{ pedido.erp_Dtotal | number:'1.2-2' }}
+          </strong>
+          <span>Importe total</span>
+        </div>
+      </div>
+
+      <div class="pedido-cliente">
+        <ion-icon name="business-outline"></ion-icon>
+        <div>
+          <strong>{{ pedido.cnom_cliente }}</strong>
+          <span>RUC / documento: {{ pedido.ccod_cliente }}</span>
+        </div>
+      </div>
+
+      <div class="pedido-datos">
+        <div>
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>Entrega:</span>
+          <strong>{{ pedido.dfecha_entr | date:'dd/MM/yyyy' }}</strong>
+        </div>
+
+        <div>
+          <ion-icon name="location-outline"></ion-icon>
+          <span class="direccion">{{ pedido.lugar_entrega || 'Sin dirección registrada' }}</span>
+        </div>
+      </div>
+
+      <div class="pedido-footer">
+        <span class="estado"
+          [ngClass]="{
+            'estado-aprobado': pedido.aprobado === 'Aprobado',
+            'estado-desaprobado': pedido.aprobado === 'Desaprobado',
+            'estado-pendiente': pedido.aprobado !== 'Aprobado'
+              && pedido.aprobado !== 'Desaprobado'
+          }">
+          {{ pedido.aprobado || 'Pendiente' }}
+        </span>
+
+        <span class="estado"
+          [ngClass]="{
+            'atencion-ingresado': pedido.estado === 'Ingresado',
+            'atencion-modificado': pedido.estado === 'Modificado',
+            'atencion-otro': pedido.estado !== 'Ingresado'
+              && pedido.estado !== 'Modificado'
+          }">
+          {{ pedido.estado }}
+        </span>
+
+        <ion-icon name="chevron-forward-outline"
+                  class="pedido-flecha"></ion-icon>
+      </div>
+
+    </ion-card>
+
+    <div class="sin-pedidos" *ngIf="arrPedidosC.length === 0">
+      <ion-icon name="file-tray-outline"></ion-icon>
+      <strong>No se encontraron pedidos</strong>
+      <span>Prueba modificando los filtros de búsqueda.</span>
+    </div>
+
+  </div>
+
+</ion-content>
+
+<!-- Modales de fechas existentes -->
+<ion-modal id="example-modal" #modalDel [keepContentsMounted]="true">
+  <ng-template>
+    <div class="wrapper">
+      <h1 class="titulos-medianos">Seleccione fecha inicial</h1>
+      <ion-datetime #fechaDel locale="es-ES"
+                    presentation="date"></ion-datetime>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<ion-modal id="example-modal" #modalHasta [keepContentsMounted]="true">
+  <ng-template>
+    <div class="wrapper">
+      <h1 class="titulos-medianos">Seleccione fecha final</h1>
+      <ion-datetime #fechaHasta locale="es-ES"
+                    presentation="date"></ion-datetime>
+    </div>
+  </ng-template>
+</ion-modal>
+
+
+<!-- <ion-content scrollX="true">
 
   <ion-refresher slot="fixed" (ionRefresh)="ionRefrescar($event)">
     <ion-refresher-content></ion-refresher-content>
@@ -53,7 +266,6 @@
   </form>
 
   <ion-card class="py-3 px-3 carta mb-3 " *ngFor="let pedido of arrPedidosC; let i = index;" (click)="clickRow(i,pedido.cnum_doc)">
-    <!-- <ion-card class="py-3 px-3 carta mb-3 " *ngFor="let pedido of arrPedidosC;let i = index " [routerLink]="pedido.cnum_doc"> -->
 
     <div class="textos d-flex justify-content-between mb-1">
       <p class="mb-0  "><span class="badge bg-primary textos-pequeño">{{pedido.cnum_doc}}</span> </p>
@@ -127,4 +339,4 @@
       </ion-datetime>
     </div>
   </ng-template>
-</ion-modal>
+</ion-modal> -->

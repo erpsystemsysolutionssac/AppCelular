@@ -1,0 +1,433 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  --color-principal: #0877d1;
+  --color-principal-suave: #eaf4ff;
+  --color-texto: #243247;
+  --color-secundario: #718096;
+  --color-borde: #e7edf4;
+  --color-fondo: #f5f8fc;
+}
+
+/* ENCABEZADO */
+
+.presentaciones-header {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.presentaciones-header ion-toolbar {
+  --background: #ffffff;
+  --color: var(--color-texto);
+  --min-height: 64px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.header-icono {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.presentaciones-header ion-title {
+  padding-inline: 10px;
+}
+
+.titulo-principal {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.subtitulo-principal {
+  margin-top: 3px;
+  color: var(--color-secundario);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.btn-cerrar {
+  --color: #64748b;
+  --background: #f1f5f9;
+  --border-radius: 12px;
+  width: 38px;
+  height: 38px;
+}
+
+/* CONTENIDO */
+
+.contenido-presentaciones {
+  flex: 1;
+  min-height: 0;
+
+  --background: var(--color-fondo);
+  --padding-top: 16px;
+  --padding-bottom: 24px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+.presentaciones-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* PRODUCTO PRINCIPAL */
+
+.producto-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 12px rgba(36, 50, 71, 0.035);
+}
+
+.producto-imagen {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid #edf1f6;
+  border-radius: 12px;
+}
+
+.producto-imagen ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.producto-informacion {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto-etiqueta {
+  margin-bottom: 5px;
+  color: var(--color-principal);
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.producto-informacion h2 {
+  margin: 0;
+  color: var(--color-texto);
+
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+.producto-codigo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 7px;
+  color: var(--color-secundario);
+  font-size: 11px;
+}
+
+.producto-codigo ion-icon {
+  font-size: 15px;
+}
+
+/* RESUMEN */
+
+.seccion-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.seccion-intro h3 {
+  margin: 0;
+  color: var(--color-texto);
+
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.seccion-intro p {
+  margin: 5px 0 0;
+  color: var(--color-secundario);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.contador-presentaciones {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  min-width: 64px;
+  padding: 8px 10px;
+
+  background: var(--color-principal-suave);
+  border-radius: 11px;
+  color: var(--color-principal);
+}
+
+.contador-presentaciones strong {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.contador-presentaciones span {
+  font-size: 9px;
+}
+
+/* TARJETAS DE PRESENTACIONES */
+
+.lista-presentaciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.presentacion-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+  padding: 15px 13px;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+
+  box-shadow: 0 3px 10px rgba(36, 50, 71, 0.025);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.presentacion-numero {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.presentacion-informacion {
+  flex: 1;
+  min-width: 0;
+}
+
+.presentacion-etiqueta {
+  margin-bottom: 5px;
+  color: var(--color-principal);
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.presentacion-informacion h3 {
+  margin: 0;
+  color: var(--color-texto);
+
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.presentacion-codigo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 7px;
+  color: var(--color-secundario);
+  font-size: 11px;
+}
+
+.presentacion-codigo ion-icon {
+  font-size: 15px;
+}
+
+.presentacion-icono {
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dcecff;
+  border-radius: 11px;
+
+  color: var(--color-principal);
+  background: #f6faff;
+  font-size: 19px;
+}
+
+/* ESTADO VACÍO */
+
+.presentaciones-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 18px;
+
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #d8e1ed;
+  border-radius: 14px;
+}
+
+.vacio-icono {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f0f5fb;
+  border-radius: 16px;
+  color: #8ca2bd;
+  font-size: 28px;
+}
+
+.presentaciones-vacio h3 {
+  margin: 0 0 7px;
+  color: var(--color-texto);
+
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.presentaciones-vacio p {
+  max-width: 260px;
+  margin: 0;
+  color: var(--color-secundario);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* NOTA INFORMATIVA */
+
+.nota-presentaciones {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin-top: 18px;
+  padding: 12px;
+
+  background: #edf5ff;
+  border: 1px solid #dcecff;
+  border-radius: 11px;
+
+  color: #45627f;
+}
+
+.nota-presentaciones ion-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-principal);
+  font-size: 18px;
+}
+
+.nota-presentaciones p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 360px) {
+  .contenido-presentaciones {
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
+
+  .producto-panel {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .producto-imagen {
+    width: 62px;
+    height: 62px;
+  }
+
+  .presentacion-card {
+    gap: 9px;
+    padding: 12px 10px;
+  }
+
+  .presentacion-numero {
+    width: 34px;
+    height: 34px;
+  }
+
+  .presentacion-icono {
+    width: 31px;
+    height: 31px;
+  }
+}

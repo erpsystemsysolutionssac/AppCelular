@@ -565,7 +565,7 @@ export class MarcarAsistenciaComponent implements OnInit {
             }
 
             let icon = L.icon({
-                iconUrl: 'https://erp-solutionsperu.com/img/marker1.png',
+                iconUrl: 'https://erp-systemssoft.com/img/marker1.png',
                 iconSize: [25, 40]
             });
             let marker = L.marker([markerData.lat, markerData.lng],{icon: icon}).addTo(this.leafletMap)

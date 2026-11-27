@@ -93,6 +93,7 @@ export class CarritoService {
       // console.log(this.calculosService.calcular_totales_ventas(false, 1000, 0.51, 18, 0, 0, 33.97, 0, 0, false, 'P', 'BC'))
       // console.log(this.calculosService.calcular_totales_ventas(false, 1000, 0.51, 18, 0, 0, 33.97, 0, 0, false, 'P', 'TO'))
       const calculos = this.calculosService.calcular_totales_ventas(isMasIgv, element.Cantidad, element.Unit, element.Igv_Art, 0, element.Desc1, element.Desc2, element.Desc3, element.Desc4, false, element.tipo_descuento, 'BC');
+      console.log(calculos);
       percepcion = calculos.Total * element.Perpecion_porc / 100
       // console.log(calculos);
       element.Base_Calculada = this.toolsService.redondear(calculos.SubTotal_Sin_Descuentos, 2);

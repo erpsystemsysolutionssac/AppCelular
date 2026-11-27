@@ -22,6 +22,8 @@ import { ListaAgenciasTransporteComponent } from './lista-agencias-transporte/li
 import { ListaPreciosComponent } from './lista-precios/lista-precios.component';
 import { CustomToastComponent } from './custom-toast/custom-toast.component';
 import { ModalListaComponent } from './modal-lista/modal-lista.component';
+import { ModalDatosTecnicosComponent } from './modal-datos-tecnicos/modal-datos-tecnicos.component';
+import { ModalPresentacionesComponent } from './modal-presentaciones/modal-presentaciones.component';
 
 
 
@@ -39,7 +41,9 @@ import { ModalListaComponent } from './modal-lista/modal-lista.component';
     ListaAgenciasTransporteComponent,
     ListaPreciosComponent,
     CustomToastComponent,
-    ModalListaComponent
+    ModalListaComponent,
+    ModalDatosTecnicosComponent,
+    ModalPresentacionesComponent,
   ],
   imports: [
     CommonModule,
@@ -66,7 +70,9 @@ import { ModalListaComponent } from './modal-lista/modal-lista.component';
     ModalImagenesClienteComponent,
     ListaAgenciasTransporteComponent,
     ListaPreciosComponent,
-    ModalListaComponent
+    ModalListaComponent,
+    ModalDatosTecnicosComponent,
+    ModalPresentacionesComponent
   ]
 })
 export class ComponentesModule { }

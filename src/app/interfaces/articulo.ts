@@ -15,7 +15,7 @@ export interface Articulo {
     listaPreciosRango?: listaPreciosRango[];
     listaDescuentos?: listaDescuentos[];
     listaImagenes: listaImagenes[];
-    // imagen_1?:     string|null;
+    imagen_1?:     string|null;
     // imagen_2?:     string|null;
     // imagen_3?:     string|null;
     // imagen_4?:     string|null;

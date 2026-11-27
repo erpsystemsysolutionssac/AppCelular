@@ -50,7 +50,7 @@
           </div>
         
           <div class="d-flex mt-2 ">
-            <ion-card-subtitle class="mt-0 text-black ">P. Unit.: {{articulo.moneda}} {{ articulo.Importe!/articulo.Cantidad | number: '1.0-2'}}</ion-card-subtitle>
+            <ion-card-subtitle class="mt-0 text-black ">P. Unit.: {{articulo.moneda}} {{ articulo.Importe!/articulo.Cantidad | number: '1.0-3'}}</ion-card-subtitle>
           </div>
 
           <div class="d-flex mt-2 ">
@@ -110,7 +110,7 @@
             
           <ion-item class="custom-item h-auto">
 
-            <ion-input label="Dirección alternativa" labelPlacement="floating" placeholder="Dirección alternativa" formControlName="direcciones" (keyup)="modificarDireccion()" (dblclick)="eventoAbrirModal($event)"></ion-input>
+            <ion-input label="Punto Llegada" labelPlacement="floating" placeholder="Punto Llegada" formControlName="direcciones" (keyup)="modificarDireccion()" (dblclick)="eventoAbrirModal($event)"></ion-input>
 
             <!-- <ion-label position="stacked" class="selects-grande">Dirección alternativa</ion-label>
             <ion-input  (keyup)="modificarDireccion()" placeholder="Dirección alternativa"  formControlName="direcciones" (dblclick)="eventoAbrirModal($event)" aria-label="Direccion alternativa" >

@@ -625,10 +625,16 @@ export class ClienteComponent implements OnInit {
     this.ccod_cliente = form.value.nroDocumento
 
     let erpDatos = this.datosClienteErpSys(form.getRawValue())
+
+    if (erpDatos.Telefono1 == "" && this.logins.codigo_empresa == '0000000089') {
+      this.toolsService.mostrarAlerta('Debe ingresar el telefono del cliente', 'warning')
+      return
+    }
+
     erpDatos.Listas_Precios = this.listaPrecios(erpDatos.Lista_precios_determinado)
     erpDatos.Lista_forma_pago_elegidos = this.Lista_forma_pago_elegidos()
     erpDatos.Lista_detracciones_elegidos = this.Lista_detracciones_elegidos()
-    console.log(erpDatos);
+
     this.agregandoCliente = true
     this.agregarValido = true
 

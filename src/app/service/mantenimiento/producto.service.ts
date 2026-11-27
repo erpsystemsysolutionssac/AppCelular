@@ -71,9 +71,17 @@ export class ProductoService {
     }
 
     listaBonificaciones(articulo: any, fecha: string){
-        console.log(articulo);
         return this.http.post<any[]>(this.ruta + '/lista_bonificaciones/' + this.globalService.calcularNumeroRandomUrl(), { codigo_empresa: this.loginService.codigo_empresa, codigo_articulo: articulo.codigo, fecha}, this.customHeaders).toPromise();
     }
+
+    listaDatosTecnicos(articulo: any){
+        return this.http.post<any[]>(this.ruta + '/lista_datos_tecnicos/' + this.globalService.calcularNumeroRandomUrl(), { codigo_empresa: this.loginService.codigo_empresa, codigo_articulo: articulo.codigo}, this.customHeaders).toPromise();
+    }
+
+    listaNombresPresentaciones(articulo: any){
+        return this.http.post<any[]>(this.ruta + '/nombre_presentacion/' + this.globalService.calcularNumeroRandomUrl(), { codigo_empresa: this.loginService.codigo_empresa, codigo_articulo: articulo.codigo}, this.customHeaders).toPromise();
+    }
+
 
     cambiarImagen(arrayBody: any, fecha: string) {
         arrayBody = Object.assign({}, arrayBody, { codigoEmpresa: this.loginService.codigo_empresa, usuario: this.loginService.codigo_usuario })

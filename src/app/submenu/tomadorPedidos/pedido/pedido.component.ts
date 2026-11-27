@@ -64,7 +64,7 @@ export class PedidoComponent implements OnInit {
   ngOnInit() {
     this.route.params.subscribe((param) => {
 
-      (window as any).pagina_web_base = 'https://erp-solutionsperu.com';
+      (window as any).pagina_web_base = 'https://erp-systemssoft.com';
       (window as any).codigo_empresa = this.loginService.codigo_empresa;
       (window as any).ruc_empresa = this.loginService.ruc_empresa_usuario;
       (window as any).modulo_impresion = 'otros';
@@ -129,7 +129,7 @@ export class PedidoComponent implements OnInit {
     var ejercicio = fecha.slice(0, 4)
     var periodo = fecha.slice(5, 7)
     window.open(`${this.rutaImages}/${this.loginService.ruc_empresa_usuario}/pedido/${ejercicio}/${periodo}/${this.pedidoCabecera.idmotivo_venta}-${this.pedidoCabecera.cnum_doc}-${this.pedidoCabecera.ruta_pdf}`, "_blank")
-    // window.open("https://erp-solutionsperu.com/erp/20600124782/pedido/2023/12/07-2023-00344-voucher_pago.png", "_blank");
+    // window.open("https://erp-systemssoft.com/erp/20600124782/pedido/2023/12/07-2023-00344-voucher_pago.png", "_blank");
   }
 
   async savePdf() {
@@ -197,8 +197,8 @@ export class PedidoComponent implements OnInit {
 
       const { uri } = await Filesystem.writeFile({
         path: nombreArchivo + '.pdf',
-        data: '' + pdfBlob.dataBlob,
-        directory: Directory.Documents
+        data: pdfBlob.dataBlob,
+        directory: Directory.Cache
       });
 
       this.toolsService.mostrarAlerta(`Ruta del pdf: ${uri}`, 'success', 5000)
@@ -251,8 +251,8 @@ export class PedidoComponent implements OnInit {
 
   async cargarScripts02() {
     const urls = [
-      { url: 'https://erp-solutionsperu.com/js/formato_impresion/' + this.loginService.codigo_empresa + '/ventas/pedido.js?v4', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/mantenimientos/formato_impresion_jspdf.js?v6', ejecutar: true }
+      { url: 'https://erp-systemssoft.com/js/formato_impresion/' + this.loginService.codigo_empresa + '/ventas/pedido.js?v4', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/mantenimientos/formato_impresion_jspdf.js?v6', ejecutar: true }
     ]
 
     const promises = urls.map(({ url, ejecutar }) => this.loadScript(url, ejecutar));
@@ -281,7 +281,7 @@ export class PedidoComponent implements OnInit {
     idLoad = await this.toolsService.mostrarCargando('Generando PDF');
 
     if (typeof (window as any).crearPDF === 'function') {
-      let resp = await (window as any).crearPDF(this.pedidoDetallado, 'requerimiento');
+      let resp = await (window as any).crearPDF(this.pedidoDetallado, 'aplicativo');
       console.log(resp);
       if (resp.status) {
         this.toolsService.mostrarAlerta(resp.msg, 'success', 4000)

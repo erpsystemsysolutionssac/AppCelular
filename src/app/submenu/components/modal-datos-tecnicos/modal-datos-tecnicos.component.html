@@ -1,0 +1,270 @@
+
+<ion-header class="datos-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <div class="header-icono">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+    </ion-buttons>
+
+    <ion-title>
+      <div class="titulo-principal">Datos técnicos</div>
+      <div class="subtitulo-principal">Especificaciones del artículo</div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button
+        class="btn-cerrar"
+        fill="clear"
+        aria-label="Cerrar datos técnicos"
+        (click)="close()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contenido-datos-tecnicos" [fullscreen]="false">
+
+  <div class="datos-container">
+
+    <!-- INFORMACIÓN DEL ARTÍCULO -->
+    <section class="producto-panel">
+
+      <div class="producto-imagen">
+        <ion-img
+          [src]="documento.imagen_1 | imagen:'articulos'"
+          [alt]="documento.nombre">
+        </ion-img>
+      </div>
+
+      <div class="producto-informacion">
+        <div class="producto-etiqueta">ARTÍCULO</div>
+
+        <h2>{{ documento.nombre }}</h2>
+
+        <div class="producto-codigo">
+          <ion-icon name="barcode-outline"></ion-icon>
+          <span>{{ documento.codigo }}</span>
+        </div>
+      </div>
+
+      <div class="producto-icono">
+        <ion-icon name="checkmark-circle"></ion-icon>
+      </div>
+
+    </section>
+
+    <!-- RESUMEN -->
+    <div class="seccion-intro">
+      <div>
+        <h3>Especificaciones</h3>
+        <p>Consulta las características y detalles del producto.</p>
+      </div>
+
+      <div class="contador-datos">
+        <strong>{{ arrayDatosTecnicos?.length || 0 }}</strong>
+        <span>registros</span>
+      </div>
+    </div>
+
+    <!-- LISTADO TÉCNICO -->
+    <ion-accordion-group
+      class="datos-acordeones"
+      [multiple]="true"
+      [value]="['tecnicos']">
+
+      <ion-accordion value="tecnicos" class="acordeon-card">
+
+        <ion-item
+          slot="header"
+          lines="none"
+          class="acordeon-header">
+
+          <div class="acordeon-icono" slot="start">
+            <ion-icon name="clipboard-outline"></ion-icon>
+          </div>
+
+          <ion-label>
+            <h2>Información técnica</h2>
+            <p>Detalle de las especificaciones registradas</p>
+          </ion-label>
+
+          <ion-badge slot="end" class="contador-badge">
+            {{ arrayDatosTecnicos?.length || 0 }}
+          </ion-badge>
+
+        </ion-item>
+
+        <div slot="content" class="acordeon-contenido">
+
+          <!-- REGISTROS -->
+          <ng-container
+            *ngIf="arrayDatosTecnicos?.length; else sinDatos">
+
+            <article
+              *ngFor="let dato of arrayDatosTecnicos; let i = index"
+              class="dato-tecnico-card">
+
+              <div class="dato-tecnico-numero">
+                {{ (i + 1) | number:'2.0-0' }}
+              </div>
+
+              <div class="dato-tecnico-informacion">
+
+                <h3>{{ dato.erp_titulo }}</h3>
+
+                <div class="dato-tecnico-separador"></div>
+
+                <p>{{ dato.erp_descripcion }}</p>
+
+              </div>
+
+            </article>
+
+          </ng-container>
+
+          <!-- ESTADO VACÍO -->
+          <ng-template #sinDatos>
+
+            <div class="datos-tecnicos-vacio">
+
+              <div class="vacio-icono">
+                <ion-icon name="document-text-outline"></ion-icon>
+              </div>
+
+              <h3>Sin datos técnicos</h3>
+
+              <p>
+                No hay especificaciones registradas para este artículo.
+              </p>
+
+            </div>
+
+          </ng-template>
+
+        </div>
+
+      </ion-accordion>
+
+    </ion-accordion-group>
+
+    <!-- NOTA INFORMATIVA -->
+    <div class="nota-tecnica">
+      <ion-icon name="information-circle-outline"></ion-icon>
+
+      <p>
+        La información mostrada corresponde a las especificaciones
+        técnicas registradas para el artículo seleccionado.
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>
+
+
+
+<!-- 
+<ion-row class="ion-justify-content-between px-2 py-2 border-bottom title-documento">
+  <ion-col>Datos técnicos</ion-col>
+
+  <ion-col class="text-end" (click)="close()">
+    <ion-icon name="close-outline"></ion-icon>
+  </ion-col>
+</ion-row>
+
+<ion-list class="pt-0">
+  <ion-card class="mb-2 ps-2 pe-3 pt-2 carta">
+    <div class="row mb-1">
+      <div class="col-3">
+        <ion-img
+          [src]="documento.imagen_1 | imagen:'articulos'"
+          class="img-thumbnail rounded"
+        ></ion-img>
+      </div>
+
+      <div class="col-9 d-flex flex-column px-0">
+        <p class="mb-1 fw-bolder text-dark titulos">
+          {{ documento.nombre }}
+        </p>
+
+        <p class="mb-1" style="font-size: 11px; color: gray;">
+          {{ documento.codigo }}
+        </p>
+
+        <div class="mt-1">
+          <ion-badge color="primary">
+            {{ arrayDatosTecnicos?.length || 0 }} datos técnicos
+          </ion-badge>
+        </div>
+      </div>
+    </div>
+  </ion-card>
+</ion-list>
+
+<ion-content>
+  <ion-accordion-group [multiple]="true" [value]="['tecnicos']">
+
+    <ion-accordion value="tecnicos">
+
+      <ion-item
+        slot="header"
+        color="light"
+        style="
+          --ion-color-base: #477ef3 !important;
+          --ion-color-contrast: white !important;
+          --min-height: 40px;
+        "
+      >
+        <ion-icon name="clipboard-outline" class="ms-2"></ion-icon>
+
+        <ion-label class="mx-3">
+          Información técnica
+        </ion-label>
+      </ion-item>
+
+      <div slot="content" class="datos-tecnicos-contenido">
+
+        <ng-container
+          *ngIf="arrayDatosTecnicos?.length; else sinDatos"
+        >
+          <ion-card
+            *ngFor="let dato of arrayDatosTecnicos; let i = index"
+            class="dato-tecnico-card"
+          >
+            <div class="dato-tecnico-numero">
+              {{ (i + 1) | number:'2.0-0' }}
+            </div>
+
+            <div class="dato-tecnico-informacion">
+              <div class="dato-tecnico-titulo">
+                {{ dato.erp_titulo }}
+              </div>
+
+              <div class="dato-tecnico-descripcion">
+                {{ dato.erp_descripcion }}
+              </div>
+            </div>
+          </ion-card>
+        </ng-container>
+
+        <ng-template #sinDatos>
+          <div class="datos-tecnicos-vacio">
+            <ion-icon
+              name="document-text-outline"
+            ></ion-icon>
+
+            <p class="mb-1">Sin datos técnicos registrados</p>
+
+            <span>
+              No hay información técnica disponible para este artículo.
+            </span>
+          </div>
+        </ng-template>
+
+      </div>
+    </ion-accordion>
+
+  </ion-accordion-group>
+</ion-content> -->

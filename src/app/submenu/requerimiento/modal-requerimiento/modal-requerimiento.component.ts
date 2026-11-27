@@ -41,7 +41,7 @@ export class ModalRequerimientoComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     this.route.params.subscribe(async (param)=>{
 
-      (window as any).pagina_web_base = 'https://erp-solutionsperu.com';
+      (window as any).pagina_web_base = 'https://erp-systemssoft.com';
       (window as any).codigo_empresa = this.loginService.codigo_empresa;
       (window as any).ruc_empresa = this.loginService.ruc_empresa_usuario;
       (window as any).modulo_impresion = 'otros';
@@ -69,8 +69,8 @@ export class ModalRequerimientoComponent implements OnInit, OnDestroy {
 
   async cargarScripts02(){
     const urls = [
-      { url: 'https://erp-solutionsperu.com/js/formato_impresion/'+this.loginService.codigo_empresa+'/compras/requerimiento.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/mantenimientos/formato_impresion_jspdf.js?v1', ejecutar: true }
+      { url: 'https://erp-systemssoft.com/js/formato_impresion/'+this.loginService.codigo_empresa+'/compras/requerimiento.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/mantenimientos/formato_impresion_jspdf.js?v1', ejecutar: true }
     ]
 
     const promises = urls.map(({url, ejecutar}) => this.loadScript(url, ejecutar));
@@ -208,7 +208,7 @@ export class ModalRequerimientoComponent implements OnInit, OnDestroy {
   }
 
   scriptIsLoadedFromMyDomain(src: string): boolean {
-    return src.includes('erp-solutionsperu.com') || src.includes('code.jquery.com') || src.includes('cdnjs.cloudflare.com');
+    return src.includes('erp-systemssoft.com') || src.includes('code.jquery.com') || src.includes('cdnjs.cloudflare.com');
   }
 
   ngOnDestroy(): void {

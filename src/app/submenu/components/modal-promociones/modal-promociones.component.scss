@@ -1,36 +1,749 @@
-.titulos{
-    font-size: 14px !important;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  --color-principal: #0877d1;
+  --color-principal-suave: #eaf4ff;
+  --color-texto: #243247;
+  --color-secundario: #718096;
+  --color-borde: #e7edf4;
+  --color-fondo: #f5f8fc;
 }
 
-ion-input.custom-input {
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    text-align: center;
-    --border-style: none;
-    font-size: 17px;
-    --padding-start: 0px;
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.promociones-header {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-borde);
 }
 
-ion-button.custom-button {
-    // --border-radius:	50%;
-    --border-color: transparent;
-    --padding-bottom: 0px;
-    --padding-top: 0px;
-    --padding-start: 0px;
-    --padding-end: 0px;
-    --border-style: none;
-    --box-shadow: 0;
-    font-size: 15px;
-    --background: white;
-    --color: black;
+.promociones-header ion-toolbar {
+  --background: #ffffff;
+  --color: var(--color-texto);
+  --min-height: 64px;
+  --padding-start: 12px;
+  --padding-end: 12px;
 }
 
-.border-suma {
-    // border-color: #fd821a !important;
-    border-radius: 20px;
+.header-icono {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+  font-size: 22px;
 }
 
-.titulo-division {
-    color: rgb(98, 98, 98);
-    background-color: rgba(216, 216, 216, 0.672);
+.promociones-header ion-title {
+  padding-inline: 10px;
 }
+
+.titulo-principal {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.subtitulo-principal {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-secundario);
+}
+
+.btn-cerrar {
+  --color: #64748b;
+  --background: #f1f5f9;
+  --border-radius: 12px;
+  width: 38px;
+  height: 38px;
+}
+
+/* =====================================
+   CONTENIDO GENERAL
+===================================== */
+
+.contenido-promociones {
+  flex: 1;
+  min-height: 0;
+
+  --background: var(--color-fondo);
+  --padding-top: 16px;
+  --padding-bottom: 24px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+.promociones-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   TARJETA DEL ARTÍCULO
+===================================== */
+
+.producto-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 12px rgba(36, 50, 71, 0.035);
+}
+
+.producto-imagen {
+  flex-shrink: 0;
+
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid #edf1f6;
+  border-radius: 12px;
+}
+
+.producto-imagen ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.producto-informacion {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto-etiqueta {
+  margin-bottom: 5px;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  color: var(--color-principal);
+}
+
+.producto-informacion h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  color: var(--color-texto);
+
+  overflow-wrap: anywhere;
+}
+
+.producto-codigo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 7px;
+
+  font-size: 11px;
+  color: var(--color-secundario);
+}
+
+.producto-codigo ion-icon {
+  font-size: 15px;
+}
+
+.producto-icono {
+  align-self: flex-start;
+  color: #198754;
+  font-size: 21px;
+}
+
+/* =====================================
+   INTRODUCCIÓN
+===================================== */
+
+.seccion-intro {
+  margin-bottom: 14px;
+}
+
+.seccion-intro h3 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  color: var(--color-texto);
+}
+
+.seccion-intro p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-secundario);
+}
+
+/* =====================================
+   ACORDEONES
+===================================== */
+
+.promociones-acordeones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acordeon-card {
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 15px;
+
+  box-shadow: 0 3px 12px rgba(36, 50, 71, 0.035);
+}
+
+.acordeon-header {
+  --background: #ffffff;
+  --background-hover: #f8fafc;
+  --background-activated: #f8fafc;
+  --color: var(--color-texto);
+  --min-height: 76px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --inner-padding-end: 0;
+}
+
+.acordeon-header ion-label h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--color-texto);
+}
+
+.acordeon-header ion-label p {
+  margin: 5px 0 0;
+
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-secundario);
+}
+
+.acordeon-icono {
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+  margin-inline-end: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.descuento-icono {
+  background: #fff0ef;
+  color: #d93636;
+}
+
+.bonificacion-icono {
+  background: #e8f7ef;
+  color: #198754;
+}
+
+.contador {
+  min-width: 27px;
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.contador-descuento {
+  background: #fff0ef;
+  color: #c92e2e;
+}
+
+.contador-bonificacion {
+  background: #e8f7ef;
+  color: #187849;
+}
+
+.acordeon-contenido {
+  padding: 2px 12px 14px;
+  border-top: 1px solid #f0f3f8;
+}
+
+/* =====================================
+   TARJETAS DE DESCUENTO
+===================================== */
+
+.descuento-card {
+  margin-top: 12px;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+}
+
+.descuento-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 13px;
+
+  background: #fffafa;
+  border-bottom: 1px solid #f7e9e9;
+}
+
+.descuento-tipo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+
+  font-size: 11px;
+  font-weight: 650;
+  color: #586579;
+}
+
+.descuento-tipo ion-icon {
+  flex-shrink: 0;
+  color: #d93636;
+  font-size: 17px;
+}
+
+.descuento-porcentaje {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+
+  padding: 6px 10px;
+
+  color: #c92e2e;
+  background: #ffe9e8;
+  border-radius: 9px;
+}
+
+.descuento-porcentaje strong {
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.descuento-porcentaje span {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.descuento-detalles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  padding: 14px 10px;
+}
+
+.dato-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dato-label {
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--color-secundario);
+}
+
+.dato-item strong {
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.descuento-pie {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+
+  padding: 9px 12px;
+
+  background: #f8fafc;
+  border-top: 1px solid #edf0f5;
+
+  font-size: 10px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.descuento-pie ion-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-principal);
+  font-size: 14px;
+}
+
+/* =====================================
+   TARJETAS DE BONIFICACIÓN
+===================================== */
+
+.bonificacion-card {
+  margin-top: 12px;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e5eee8;
+  border-radius: 13px;
+}
+
+.bonificacion-condicion {
+  padding: 13px;
+
+  background: #f2faf5;
+  border-bottom: 1px solid #e4f0e8;
+}
+
+.bonificacion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  font-size: 11px;
+  font-weight: 750;
+  color: #187849;
+}
+
+.bonificacion-titulo ion-icon {
+  font-size: 17px;
+}
+
+.rango-cantidades {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.rango-item {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rango-item span {
+  font-size: 10px;
+  color: var(--color-secundario);
+}
+
+.rango-item strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-texto);
+}
+
+.rango-separador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+  background: #ffffff;
+  color: #198754;
+  border: 1px solid #dcebe1;
+}
+
+.productos-bonificados {
+  padding: 12px;
+}
+
+.bonificacion-subtitulo {
+  margin-bottom: 10px;
+
+  font-size: 11px;
+  font-weight: 750;
+  color: #526175;
+}
+
+.producto-bonificado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 0;
+}
+
+.producto-bonificado + .producto-bonificado {
+  border-top: 1px solid #edf1f5;
+}
+
+.bonificado-imagen {
+  flex-shrink: 0;
+
+  width: 58px;
+  height: 58px;
+  padding: 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid #edf1f5;
+  border-radius: 10px;
+}
+
+.bonificado-imagen ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bonificado-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bonificado-info h4 {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 750;
+  color: var(--color-texto);
+
+  overflow-wrap: anywhere;
+}
+
+.bonificado-codigo {
+  display: block;
+  margin-top: 4px;
+
+  font-size: 10px;
+  color: var(--color-secundario);
+}
+
+.bonificado-datos {
+  margin-top: 7px;
+
+  font-size: 10px;
+  color: #64748b;
+}
+
+.bonificado-datos strong {
+  color: #334155;
+}
+
+.bonificado-cantidad {
+  flex-shrink: 0;
+
+  min-width: 58px;
+  padding: 8px 6px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  background: #eaf7ef;
+  border-radius: 9px;
+  color: #187849;
+}
+
+.bonificado-cantidad strong {
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.bonificado-cantidad span {
+  font-size: 9px;
+  text-align: center;
+}
+
+/* =====================================
+   ESTADOS VACÍOS Y NOTA
+===================================== */
+
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 12px;
+  text-align: center;
+  color: #8190a4;
+}
+
+.estado-vacio ion-icon {
+  margin-bottom: 8px;
+  font-size: 27px;
+}
+
+.estado-vacio p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.nota-promociones {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin-top: 18px;
+  padding: 12px;
+
+  background: #edf5ff;
+  border: 1px solid #dcecff;
+  border-radius: 11px;
+
+  color: #45627f;
+}
+
+.nota-promociones ion-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+
+  font-size: 18px;
+  color: var(--color-principal);
+}
+
+.nota-promociones p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+  .contenido-promociones {
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
+
+  .producto-panel {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .producto-imagen {
+    width: 62px;
+    height: 62px;
+  }
+
+  .descuento-detalles {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .dato-label {
+    font-size: 9px;
+  }
+
+  .dato-item strong {
+    font-size: 12px;
+  }
+
+  .descuento-porcentaje strong {
+    font-size: 20px;
+  }
+
+  .bonificado-imagen {
+    width: 48px;
+    height: 48px;
+  }
+
+  .bonificado-cantidad {
+    min-width: 49px;
+  }
+}
+
+
+
+// .titulos{
+//     font-size: 14px !important;
+// }
+
+// ion-input.custom-input {
+//     --padding-bottom: 0px;
+//     --padding-top: 0px;
+//     text-align: center;
+//     --border-style: none;
+//     font-size: 17px;
+//     --padding-start: 0px;
+// }
+
+// ion-button.custom-button {
+//     // --border-radius:	50%;
+//     --border-color: transparent;
+//     --padding-bottom: 0px;
+//     --padding-top: 0px;
+//     --padding-start: 0px;
+//     --padding-end: 0px;
+//     --border-style: none;
+//     --box-shadow: 0;
+//     font-size: 15px;
+//     --background: white;
+//     --color: black;
+// }
+
+// .border-suma {
+//     // border-color: #fd821a !important;
+//     border-radius: 20px;
+// }
+
+// .titulo-division {
+//     color: rgb(98, 98, 98);
+//     background-color: rgba(216, 216, 216, 0.672);
+// }

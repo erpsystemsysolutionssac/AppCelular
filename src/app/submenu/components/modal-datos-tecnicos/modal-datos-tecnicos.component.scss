@@ -1,0 +1,607 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  --color-principal: #0877d1;
+  --color-principal-suave: #eaf4ff;
+  --color-texto: #243247;
+  --color-secundario: #718096;
+  --color-borde: #e7edf4;
+  --color-fondo: #f5f8fc;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.datos-header {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.datos-header ion-toolbar {
+  --background: #ffffff;
+  --color: var(--color-texto);
+  --min-height: 64px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.header-icono {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+  font-size: 22px;
+}
+
+.datos-header ion-title {
+  padding-inline: 10px;
+}
+
+.titulo-principal {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.subtitulo-principal {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-secundario);
+}
+
+.btn-cerrar {
+  --color: #64748b;
+  --background: #f1f5f9;
+  --border-radius: 12px;
+
+  width: 38px;
+  height: 38px;
+}
+
+/* =====================================
+   CONTENIDO
+===================================== */
+
+.contenido-datos-tecnicos {
+  flex: 1;
+  min-height: 0;
+
+  --background: var(--color-fondo);
+  --padding-top: 16px;
+  --padding-bottom: 24px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+.datos-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   TARJETA DEL ARTÍCULO
+===================================== */
+
+.producto-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 12px rgba(36, 50, 71, 0.035);
+}
+
+.producto-imagen {
+  flex-shrink: 0;
+
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid #edf1f6;
+  border-radius: 12px;
+}
+
+.producto-imagen ion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.producto-informacion {
+  flex: 1;
+  min-width: 0;
+}
+
+.producto-etiqueta {
+  margin-bottom: 5px;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  color: var(--color-principal);
+}
+
+.producto-informacion h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+  color: var(--color-texto);
+
+  overflow-wrap: anywhere;
+}
+
+.producto-codigo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 7px;
+
+  font-size: 11px;
+  color: var(--color-secundario);
+}
+
+.producto-codigo ion-icon {
+  font-size: 15px;
+}
+
+.producto-icono {
+  align-self: flex-start;
+  color: #198754;
+  font-size: 21px;
+}
+
+/* =====================================
+   INTRODUCCIÓN Y CONTADOR
+===================================== */
+
+.seccion-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.seccion-intro h3 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  color: var(--color-texto);
+}
+
+.seccion-intro p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-secundario);
+}
+
+.contador-datos {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  min-width: 64px;
+  padding: 8px 10px;
+
+  background: var(--color-principal-suave);
+  border-radius: 11px;
+  color: var(--color-principal);
+}
+
+.contador-datos strong {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.contador-datos span {
+  font-size: 9px;
+}
+
+/* =====================================
+   ACORDEÓN
+===================================== */
+
+.datos-acordeones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acordeon-card {
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 15px;
+
+  box-shadow: 0 3px 12px rgba(36, 50, 71, 0.035);
+}
+
+.acordeon-header {
+  --background: #ffffff;
+  --background-hover: #f8fafc;
+  --background-activated: #f8fafc;
+  --color: var(--color-texto);
+  --min-height: 76px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --inner-padding-end: 0;
+}
+
+.acordeon-icono {
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+  margin-inline-end: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+  font-size: 21px;
+}
+
+.acordeon-header ion-label h2 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--color-texto);
+}
+
+.acordeon-header ion-label p {
+  margin: 5px 0 0;
+
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-secundario);
+}
+
+.contador-badge {
+  min-width: 27px;
+  min-height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 8px;
+
+  border-radius: 8px;
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.acordeon-contenido {
+  padding: 2px 12px 14px;
+  border-top: 1px solid #f0f3f8;
+}
+
+/* =====================================
+   TARJETAS DE DATOS TÉCNICOS
+===================================== */
+
+.dato-tecnico-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin: 12px 0 0;
+  padding: 15px 13px;
+
+  background: #ffffff;
+  border: 1px solid #e9eef5;
+  border-radius: 13px;
+
+  box-shadow: 0 2px 7px rgba(36, 50, 71, 0.025);
+}
+
+.dato-tecnico-numero {
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-principal-suave);
+  color: var(--color-principal);
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dato-tecnico-informacion {
+  flex: 1;
+  min-width: 0;
+}
+
+.dato-tecnico-informacion h3 {
+  margin: 1px 0 9px;
+
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.dato-tecnico-separador {
+  width: 30px;
+  height: 3px;
+  margin-bottom: 9px;
+
+  border-radius: 3px;
+  background: #b8d9fa;
+}
+
+.dato-tecnico-descripcion,
+.dato-tecnico-informacion p {
+  margin: 0;
+
+  color: #586579;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.75;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   ESTADO VACÍO
+===================================== */
+
+.datos-tecnicos-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 18px;
+  margin-top: 12px;
+
+  text-align: center;
+
+  background: #ffffff;
+  border: 1px dashed #d8e1ed;
+  border-radius: 14px;
+}
+
+.vacio-icono {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: #f0f5fb;
+  color: #8ca2bd;
+
+  font-size: 28px;
+}
+
+.datos-tecnicos-vacio h3 {
+  margin: 0 0 7px;
+
+  color: var(--color-texto);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.datos-tecnicos-vacio p {
+  max-width: 260px;
+  margin: 0;
+
+  color: var(--color-secundario);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   NOTA INFORMATIVA
+===================================== */
+
+.nota-tecnica {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin-top: 18px;
+  padding: 12px;
+
+  background: #edf5ff;
+  border: 1px solid #dcecff;
+  border-radius: 11px;
+
+  color: #45627f;
+}
+
+.nota-tecnica ion-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+
+  font-size: 18px;
+  color: var(--color-principal);
+}
+
+.nota-tecnica p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+  .contenido-datos-tecnicos {
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
+
+  .producto-panel {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .producto-imagen {
+    width: 62px;
+    height: 62px;
+  }
+
+  .dato-tecnico-card {
+    gap: 9px;
+    padding: 12px 10px;
+  }
+
+  .dato-tecnico-numero {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+
+// .title-documento {
+//     padding-top: env(safe-area-inset-top, 0px);
+//     // padding-bottom: env(safe-area-inset-bottom, 0px);
+// }
+
+// .datos-tecnicos-contenido {
+//     padding: 8px;
+//     background: #f5f7fb;
+// }
+
+// .dato-tecnico-card {
+//     display: flex;
+//     align-items: flex-start;
+//     gap: 12px;
+
+//     margin: 0 0 10px;
+//     padding: 14px 12px;
+
+//     background: #ffffff;
+//     border: 1px solid #e5eaf2;
+//     border-radius: 9px;
+
+//     box-shadow: 0 2px 5px rgba(25, 45, 80, 0.08);
+// }
+
+// .dato-tecnico-numero {
+//     display: flex;
+//     flex-shrink: 0;
+//     align-items: center;
+//     justify-content: center;
+
+//     width: 38px;
+//     height: 38px;
+
+//     color: #356ae6;
+//     background: #eaf1ff;
+//     border-radius: 8px;
+
+//     font-size: 14px;
+//     font-weight: 700;
+// }
+
+// .dato-tecnico-informacion {
+//     flex: 1;
+//     min-width: 0;
+// }
+
+// .dato-tecnico-titulo {
+//     margin-bottom: 6px;
+
+//     color: #172033;
+//     font-size: 14px;
+//     font-weight: 700;
+//     line-height: 1.4;
+
+//     overflow-wrap: anywhere;
+// }
+
+// .dato-tecnico-descripcion {
+//     color: #475569;
+//     font-size: 13px;
+//     line-height: 1.6;
+
+//     white-space: pre-line;
+//     overflow-wrap: anywhere;
+// }
+
+// .datos-tecnicos-vacio {
+//     padding: 32px 16px;
+//     text-align: center;
+//     color: #64748b;
+// }
+
+// .datos-tecnicos-vacio ion-icon {
+//     font-size: 36px;
+//     margin-bottom: 10px;
+//     color: #94a3b8;
+// }
+
+// .datos-tecnicos-vacio p {
+//     font-weight: 600;
+//     color: #334155;
+// }
+
+// .datos-tecnicos-vacio span {
+//     font-size: 12px;
+// }

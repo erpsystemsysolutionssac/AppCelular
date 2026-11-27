@@ -1,0 +1,138 @@
+
+<ion-header class="presentaciones-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <div class="header-icono">
+        <ion-icon name="layers-outline"></ion-icon>
+      </div>
+    </ion-buttons>
+
+    <ion-title>
+      <div class="titulo-principal">Presentaciones</div>
+      <div class="subtitulo-principal">Formatos del producto</div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button
+        class="btn-cerrar"
+        fill="clear"
+        aria-label="Cerrar presentaciones"
+        (click)="close()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contenido-presentaciones" [fullscreen]="false">
+
+  <div class="presentaciones-container">
+
+    <!-- ARTÍCULO PRINCIPAL -->
+    <section class="producto-panel">
+
+      <div class="producto-imagen">
+        <ion-img
+          [src]="documento?.imagen_1 | imagen:'articulos'"
+          [alt]="documento?.nombre">
+        </ion-img>
+      </div>
+
+      <div class="producto-informacion">
+        <div class="producto-etiqueta">ARTÍCULO PRINCIPAL</div>
+
+        <h2>{{ documento?.nombre || 'Producto' }}</h2>
+
+        <div class="producto-codigo">
+          <ion-icon name="barcode-outline"></ion-icon>
+          <span>{{ documento?.codigo || '' }}</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TÍTULO Y CONTADOR -->
+    <div class="seccion-intro">
+      <div>
+        <h3>Formatos disponibles</h3>
+        <p>Nombres de presentación registrados.</p>
+      </div>
+
+      <div class="contador-presentaciones">
+        <strong>{{ arrayNombresPresentaciones?.length || 0 }}</strong>
+        <span>formatos</span>
+      </div>
+    </div>
+
+    <!-- LISTADO DE PRESENTACIONES -->
+    <div class="lista-presentaciones">
+
+      <ng-container
+        *ngIf="arrayNombresPresentaciones?.length; else sinPresentaciones">
+
+        <article
+          class="presentacion-card"
+          *ngFor="
+            let presentacion of arrayNombresPresentaciones;
+            let i = index
+          ">
+
+          <div class="presentacion-numero">
+            {{ i + 1 | number:'2.0-0' }}
+          </div>
+
+          <div class="presentacion-informacion">
+
+            <div class="presentacion-etiqueta">
+              PRESENTACIÓN {{ presentacion.erp_item }}
+            </div>
+
+            <h3>{{ presentacion.erp_nomart }}</h3>
+
+            <div class="presentacion-codigo">
+              <ion-icon name="barcode-outline"></ion-icon>
+              <span>{{ presentacion.erp_codart }}</span>
+            </div>
+
+          </div>
+
+          <div class="presentacion-icono">
+            <ion-icon name="cube-outline"></ion-icon>
+          </div>
+
+        </article>
+
+      </ng-container>
+
+      <!-- SIN PRESENTACIONES -->
+      <ng-template #sinPresentaciones>
+        <div class="presentaciones-vacio">
+
+          <div class="vacio-icono">
+            <ion-icon name="file-tray-outline"></ion-icon>
+          </div>
+
+          <h3>Sin presentaciones registradas</h3>
+
+          <p>
+            No hay nombres de presentación disponibles para este artículo.
+          </p>
+
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- NOTA INFORMATIVA -->
+    <div class="nota-presentaciones">
+      <ion-icon name="information-circle-outline"></ion-icon>
+
+      <p>
+        Los nombres y códigos corresponden a los datos registrados
+        en el sistema.
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

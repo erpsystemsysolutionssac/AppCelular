@@ -149,10 +149,10 @@ export class ListaRequerimientosComponent implements OnInit {
     const urls = [
       // { url: 'https://code.jquery.com/jquery-3.7.1.js', ejecutar: false },
       // { url: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/plugins/globalize.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/otros.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/calculos.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/jquerytemplates.js', ejecutar: false }
+      { url: 'https://erp-systemssoft.com/plugins/globalize.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/otros.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/calculos.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/jquerytemplates.js', ejecutar: false }
     ]
 
     const promises = urls.map(({url, ejecutar}) => this.loadScript(url, ejecutar));

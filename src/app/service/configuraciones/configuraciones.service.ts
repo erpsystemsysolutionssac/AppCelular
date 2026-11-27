@@ -62,7 +62,7 @@ export class ConfiguracionesService {
       nombreArchivo: nombreArchivo,
     };
     
-    const response = await this.http.post<any>('https://erp-solutionsperu.com/formato_impresion/convertirPDFaBlob/' + this.globalService.calcularNumeroRandomUrl(), body, { responseType: 'json' }).toPromise();
+    const response = await this.http.post<any>('https://erp-systemssoft.com/formato_impresion/convertirPDFaBlob/' + this.globalService.calcularNumeroRandomUrl(), body, { responseType: 'json' }).toPromise();
     // const response = await this.http.post<any>(this.rutaApi + '/formato_impresion/convertirPDFaBlob/' + this.globalService.calcularNumeroRandomUrl(), body, { responseType: 'json' }).toPromise();
 
     const pdfBlob = response.dataBlob; 

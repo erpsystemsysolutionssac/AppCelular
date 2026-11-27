@@ -14,11 +14,11 @@ import { ToolsService } from 'src/app/service/tools.service';
 })
 export class PedidosComponent implements OnInit, OnDestroy {
 
-  @ViewChild('filtroSelect') filtroSelect: IonSelect;
-  @ViewChild('fechaDel') public fechaDel: IonDatetime;
-  @ViewChild('fechaHasta') public fechaHasta: IonDatetime;
-  @ViewChild('modalDel') modalDel: IonModal;
-  @ViewChild('modalHasta') modalHasta: IonModal;
+  @ViewChild('filtroSelect') filtroSelect!: IonSelect;
+  @ViewChild('fechaDel') public fechaDel!: IonDatetime;
+  @ViewChild('fechaHasta') public fechaHasta!: IonDatetime;
+  @ViewChild('modalDel') modalDel!: IonModal;
+  @ViewChild('modalHasta') modalHasta!: IonModal;
 
   public arrPedidosC: PedidoCabecera[] = []
 
@@ -27,9 +27,9 @@ export class PedidosComponent implements OnInit, OnDestroy {
   private filtro: string[] = ['']
   private campo: string = ''
 
-  private subscripcion: Subscription
+  private subscripcion!: Subscription
 
-  public buscarForm: FormGroup
+  public buscarForm!: FormGroup
 
   public filaClick = 0
   public clickCount = 0
@@ -97,6 +97,7 @@ export class PedidosComponent implements OnInit, OnDestroy {
   async obtenerPedidos(cargar: boolean = true) {
     let idLoading: string
     if (cargar) idLoading = await this.toolsS.mostrarCargando('Cargando Pedidos');
+    console.log(this.inicio, this.limite, this.filtro, this.campo)
     await this.pedidoS.obtenerPedidos(this.inicio, this.limite, this.filtro, this.campo).then(async (resp) => {
 
       this.arrPedidosC = []
@@ -162,21 +163,21 @@ export class PedidosComponent implements OnInit, OnDestroy {
     this.modalHasta.dismiss()
   }
 
-  async cargarScripts01(){
+  async cargarScripts01() {
     const urls = [
       // { url: 'https://code.jquery.com/jquery-3.7.1.js', ejecutar: false },
       // { url: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/plugins/globalize.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/otros.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/calculos.js', ejecutar: false },
-      { url: 'https://erp-solutionsperu.com/js/utilitarios/jquerytemplates.js', ejecutar: false }
+      // { url: 'https://erp-systemssoft.com/plugins/globalize.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/otros.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/calculos.js', ejecutar: false },
+      { url: 'https://erp-systemssoft.com/js/utilitarios/jquerytemplates.js', ejecutar: false }
     ]
 
-    const promises = urls.map(({url, ejecutar}) => this.loadScript(url, ejecutar));
+    const promises = urls.map(({ url, ejecutar }) => this.loadScript(url, ejecutar));
     await Promise.all(promises)
   }
 
-  async loadScript(scriptUrl: string, ejecutar: boolean){
+  async loadScript(scriptUrl: string, ejecutar: boolean) {
     return new Promise((resolve, reject) => {
       const script = this.renderer.createElement('script');
 
@@ -184,6 +185,40 @@ export class PedidosComponent implements OnInit, OnDestroy {
       this.renderer.appendChild(document.body, script);
     });
   }
+
+
+  get monedaResumen(): string {
+    const monedas = new Set(
+      (this.arrPedidosC ?? [])
+        .map(p => p.cmoneda)
+        .filter(Boolean)
+    );
+
+    // No mezclar importes de monedas distintas.
+    return monedas.size === 1 ? [...monedas][0] : '';
+  }
+
+  get totalBase(): number {
+    return (this.arrPedidosC ?? []).reduce(
+      (suma, pedido) => suma + Number(pedido.erp_Dsubtotal || 0),
+      0
+    );
+  }
+
+  get totalIgv(): number {
+    return (this.arrPedidosC ?? []).reduce(
+      (suma, pedido) => suma + Number(pedido.erp_Digv || 0),
+      0
+    );
+  }
+
+  get totalPedidos(): number {
+    return (this.arrPedidosC ?? []).reduce(
+      (suma, pedido) => suma + Number(pedido.erp_Dtotal || 0),
+      0
+    );
+  }
+
 
   ngOnDestroy(): void {
     console.log('destruidoClientes');

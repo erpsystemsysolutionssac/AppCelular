@@ -8,7 +8,7 @@ import { LoginService } from '../login.service';
 })
 export class WebSocketService {
 
-  private ruta = "wss://erp-solutionsperu.com";
+  private ruta = "wss://erp-systemssoft.com";
 
 
   private websocket;

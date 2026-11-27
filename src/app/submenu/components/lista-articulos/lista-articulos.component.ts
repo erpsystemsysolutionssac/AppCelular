@@ -14,6 +14,8 @@ import { ModalPromocionesComponent } from '../modal-promociones/modal-promocione
 import { Subscription } from 'rxjs';
 import { DocumentosPendientesComponent } from '../documentos-pendientes/documentos-pendientes.component';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ModalDatosTecnicosComponent } from '../modal-datos-tecnicos/modal-datos-tecnicos.component';
+import { ModalPresentacionesComponent } from '../modal-presentaciones/modal-presentaciones.component';
 
 @Component({
   selector: 'app-lista-articulos',
@@ -323,7 +325,7 @@ export class ListaArticulosComponent implements OnInit {
   }
 
   async agregarCarrito(articulo: Articulo, index: any) {
-    console.log(articulo, index);
+  
     const lstaprecios_calcular = this.formulario.value.listaprecios
 
     if (articulo.check_bonificacion == undefined) {
@@ -358,7 +360,10 @@ export class ListaArticulosComponent implements OnInit {
     data.Desc3 = articulo.descuento3 || 0 //index.otroDesc || 0;
     data.Igv_Art = articulo.nigv;
     data.Peso = articulo.peso;
-    data.imagen_1 = articulo.listaImagenes[0].nombre_imagen;
+
+    console.log('ARTICULO:', articulo);
+
+    data.imagen_1 = articulo.imgOriginal;
     data.moneda = articulo.moneda;
     data.tipo_descuento = articulo.descuento_monto_porcentaje;
     data.check_bonificacion = articulo.check_bonificacion;
@@ -376,6 +381,28 @@ export class ListaArticulosComponent implements OnInit {
   async mostrarModalPromociones(documento: any) {
     const modal = await this.modalCtrl.create({
       component: ModalPromocionesComponent,
+      componentProps: {
+        documento: documento
+      }
+    });
+
+    await modal.present();
+  }
+
+  async mostrarModalDatosTecnicos(documento: any) {
+    const modal = await this.modalCtrl.create({
+      component: ModalDatosTecnicosComponent,
+      componentProps: {
+        documento: documento
+      }
+    });
+
+    await modal.present();
+  }
+
+  async mostrarModalNombresPresentacion(documento: any) {
+    const modal = await this.modalCtrl.create({
+      component: ModalPresentacionesComponent,
       componentProps: {
         documento: documento
       }

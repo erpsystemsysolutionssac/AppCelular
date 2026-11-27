@@ -11,9 +11,9 @@ import { ToolsService } from 'src/app/service/tools.service';
 })
 export class ModalPromocionesComponent implements OnInit {
 
-  public arrayBonificaciones: any[];
+  public arrayBonificaciones: any;
 
-  @Input() documento;
+  @Input() documento: any;
 
   constructor(
     private modalCtrl: ModalController,
@@ -29,7 +29,7 @@ export class ModalPromocionesComponent implements OnInit {
   async listaBonificaciones(articulo: any) {
     let idLoading = await this.toolsService.mostrarCargando('Cargando Promociones')
     await this.productoService.listaBonificaciones(articulo, this.globalService.getDateOfNewDate())
-      .then((resp: []) => {
+      .then((resp: any) => {
         this.arrayBonificaciones = resp;
         this.toolsService.ocultarCargando(idLoading)
       }).catch( (err) => {
