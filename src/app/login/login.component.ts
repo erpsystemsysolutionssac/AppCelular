@@ -77,7 +77,8 @@ export class LoginComponent implements OnInit {
   }
 
   async verificarRuc() {
-    let rucInicio: string = this.rucInicio.nativeElement.value
+    let rucInicio: string = this.rucInicio.nativeElement.value;
+
     localStorage.setItem('rucEmpresa', rucInicio);
 
     await this.mostrarCargando()

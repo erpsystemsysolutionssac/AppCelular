@@ -1469,29 +1469,17 @@ let ToolsService = class ToolsService {
   }
   obtenerUrl(type) {
     let datos = localStorage.getItem('rucEmpresa');
-    let isruc = src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.rucSystemsMype.includes(datos);
-    let isrucSoft = src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.rucSystemsSoft.includes(datos);
-    if (isruc) {
+    let isrucSystems = src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.rucSystems.includes(datos);
+    if (isrucSystems) {
       switch (type) {
         case 'url':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsMype.url;
+          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystems.url;
         case 'urlApi':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsMype.urlApi;
+          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystems.urlApi;
         case 'urlImagenes':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsMype.urlImagenes;
+          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystems.urlImagenes;
         case 'urlArchivos':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsMype.urlArchivos;
-      }
-    } else if (isrucSoft) {
-      switch (type) {
-        case 'url':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsSoft.url;
-        case 'urlApi':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsSoft.urlApi;
-        case 'urlImagenes':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsSoft.urlImagenes;
-        case 'urlArchivos':
-          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystemsSoft.urlArchivos;
+          return src_environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.erpSystems.urlArchivos;
       }
     } else {
       switch (type) {
@@ -1606,8 +1594,7 @@ CustomToastComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_3__.__decorate)([(0,_an
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   environment: () => (/* binding */ environment),
-/* harmony export */   rucSystemsMype: () => (/* binding */ rucSystemsMype),
-/* harmony export */   rucSystemsSoft: () => (/* binding */ rucSystemsSoft)
+/* harmony export */   rucSystems: () => (/* binding */ rucSystems)
 /* harmony export */ });
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
@@ -1624,17 +1611,11 @@ const environment = {
     urlImagenes: 'https://erp-solutionsperu.com/erp',
     urlArchivos: 'https://erp-solutionsperu.com/movil'
   },
-  erpSystemsMype: {
-    url: 'https://erp-systemsperu-mype.com/movil',
-    urlApi: 'https://erp-systemsperu-mype.com',
-    urlImagenes: 'https://erp-systemsperu-mype.com/erp',
-    urlArchivos: 'https://erp-systemsperu-mype.com/movil'
-  },
-  erpSystemsSoft: {
-    url: 'https://erp-systemssoft.com/movil',
-    urlApi: 'https://erp-systemssoft.com',
-    urlImagenes: 'https://erp-solutionsperu.com/erp',
-    urlArchivos: 'https://erp-solutionsperu.com/movil'
+  erpSystems: {
+    url: 'https://erp-systemsperu.com/movil',
+    urlApi: 'https://erp-systemsperu.com',
+    urlImagenes: 'https://erp-systemsperu.com/erp',
+    urlArchivos: 'https://erp-systemsperu.com/movil'
   },
   limiteArticulos: 30,
   limitePromocioes: 500,
@@ -1648,8 +1629,7 @@ const environment = {
     measurementId: "G-MC2V79Q3HF"
   }
 };
-const rucSystemsMype = [];
-const rucSystemsSoft = [];
+const rucSystems = ['20113303809'];
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
@@ -2759,7 +2739,7 @@ module.exports = ___CSS_LOADER_EXPORT___.toString();
 /***/ ((module) => {
 
 "use strict";
-module.exports = "<ion-app>\r\n  <app-header></app-header>\r\n  <ion-content>\r\n    <ion-router-outlet></ion-router-outlet>\r\n    \r\n  </ion-content>\r\n  \r\n</ion-app>";
+module.exports = "<!-- <ion-app>\r\n  <app-header></app-header>\r\n  <ion-content>\r\n    <ion-router-outlet></ion-router-outlet>\r\n    \r\n  </ion-content>\r\n  \r\n</ion-app> -->\r\n\r\n\r\n<ion-app>\r\n\r\n  <app-header></app-header>\r\n\r\n  <ion-router-outlet></ion-router-outlet>\r\n\r\n</ion-app>";
 
 /***/ }),
 

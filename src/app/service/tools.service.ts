@@ -6,7 +6,7 @@ import {
   AlertController,
 } from '@ionic/angular';
 import { BehaviorSubject } from 'rxjs';
-import { environment, rucSystemsMype, rucSystemsSoft } from 'src/environments/environment';
+import { environment, rucSystems } from 'src/environments/environment';
 import { CustomToastComponent } from '../submenu/components/custom-toast/custom-toast.component';
 
 @Injectable({
@@ -289,31 +289,18 @@ export class ToolsService {
   obtenerUrl(type: string) {
     let datos = localStorage.getItem('rucEmpresa');
 
-    let isruc = rucSystemsMype.includes(datos);
-    let isrucSoft = rucSystemsSoft.includes(datos);
+    let isrucSystems = rucSystems.includes(datos);
 
-    if (isruc) {
+    if (isrucSystems) {
       switch (type) {
         case 'url':
-          return environment.erpSystemsMype.url;
+          return environment.erpSystems.url;
         case 'urlApi':
-          return environment.erpSystemsMype.urlApi;
+          return environment.erpSystems.urlApi;
         case 'urlImagenes':
-          return environment.erpSystemsMype.urlImagenes;
+          return environment.erpSystems.urlImagenes;
         case 'urlArchivos':
-          return environment.erpSystemsMype.urlArchivos;
-      }
-
-    } else if (isrucSoft) {
-      switch (type) {
-        case 'url':
-          return environment.erpSystemsSoft.url;
-        case 'urlApi':
-          return environment.erpSystemsSoft.urlApi;
-        case 'urlImagenes':
-          return environment.erpSystemsSoft.urlImagenes;
-        case 'urlArchivos':
-          return environment.erpSystemsSoft.urlArchivos;
+          return environment.erpSystems.urlArchivos;
       }
 
     } else {

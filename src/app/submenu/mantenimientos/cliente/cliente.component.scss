@@ -423,8 +423,22 @@
     --box-shadow: 0 3px 8px rgba(40, 117, 232, .25);
 }
 
-.footer-con-safe-area {
-  margin-bottom: calc(-1 * env(safe-area-inset-bottom));
+// .footer-con-safe-area {
+//   margin-bottom: calc(-1 * env(safe-area-inset-bottom));
+// }
+
+.cliente-footer {
+  display: block;
+  position: relative;
+  z-index: 100;
+
+  background: #ffffff;
+  border-top: 1px solid #e5e9f0;
+
+  padding: 8px 5px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, .06);
 }
 
 

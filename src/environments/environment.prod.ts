@@ -16,17 +16,11 @@ export const environment = {
     urlImagenes : 'https://erp-solutionsperu.com/erp',
     urlArchivos : 'https://erp-solutionsperu.com/movil',
   },
-  erpSystemsMype: {
-    url :'https://erp-systemsperu-mype.com/movil',
-    urlApi :'https://erp-systemsperu-mype.com',
-    urlImagenes : 'https://erp-systemsperu-mype.com/erp',
-    urlArchivos : 'https://erp-systemsperu-mype.com/movil',
-  },
-  erpSystemsSoft: {
-    url :'https://erp-systemssoft.com/movil',
-    urlApi :'https://erp-systemssoft.com',
-    urlImagenes : 'https://erp-solutionsperu.com/erp',
-    urlArchivos : 'https://erp-solutionsperu.com/movil', 
+  erpSystems: {
+    url :'https://erp-systemsperu.com/movil',
+    urlApi :'https://erp-systemsperu.com',
+    urlImagenes : 'https://erp-systemsperu.com/erp',
+    urlArchivos : 'https://erp-systemsperu.com/movil',
   },
 
   limiteArticulos: 30,
@@ -42,12 +36,8 @@ export const environment = {
   }
 };
 
-export const rucSystemsMype = [
-
-]
-
-export const rucSystemsSoft = [
-
+export const rucSystems = [
+  '20113303809'
 ]
 /*
  * For easier debugging in development mode, you can import the following file

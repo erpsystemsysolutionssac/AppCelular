@@ -1247,17 +1247,13 @@ ion-app {
   padding: 0;
 }
 
-/*
- * Área segura superior e inferior.
- */
 ion-app {
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
   box-sizing: border-box;
 }
 
+/*
+ * Área segura superior e inferior.
+ */
 .bg-azul-raro {
   background-color: rgb(10, 121, 150);
 }
@@ -1322,6 +1318,57 @@ ion-app {
 ion-item ion-icon.ion-accordion-toggle-icon.md.hydrated {
   margin: 0px !important;
   color: white;
+}
+
+/* =========================================================
+   SAFE AREAS AND GLOBAL APP LAYOUT
+   Android edge-to-edge / status bar / navigation bar
+========================================================= */
+:root {
+  --app-header-height: 64px;
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+ion-app > app-header {
+  display: block;
+  position: relative;
+  z-index: 1000;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: calc(var(--app-header-height) + var(--app-safe-top));
+  padding-top: var(--app-safe-top);
+  background: #fff;
+}
+
+ion-app > ion-router-outlet {
+  position: absolute;
+  top: calc(var(--app-header-height) + var(--app-safe-top)) !important;
+  bottom: 0 !important;
+  left: 0;
+  right: 0;
+  height: auto !important;
+}
+
+/* Android navigation area: keep footer controls above system navigation. */
+ion-footer {
+  padding-bottom: var(--app-safe-bottom);
+  background: var(--ion-background-color, #fff);
+}
+
+ion-content {
+  --padding-bottom: var(--app-safe-bottom);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --app-header-height: 58px;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --app-header-height: 56px;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map*/
